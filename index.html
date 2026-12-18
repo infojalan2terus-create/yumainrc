@@ -260,7 +260,7 @@ footer p{margin:0 0 8px}
 <footer>
  <div class="wrap">
   <p>Tombol di halaman ini adalah link affiliate. Kalau kamu belanja lewat link ini, kami dapat komisi kecil tanpa biaya tambahan untukmu. Terima kasih sudah dukung video-video kami.</p>
-  <p>Angka terjual dan ulasan dicatat 18 Des 2026 dan bisa berubah. Halaman ini memakai cookie dan Meta Pixel untuk mengukur kunjungan dan menampilkan iklan yang relevan di Facebook &amp; Instagram.</p>
+  <p>Angka terjual dan ulasan dicatat 18 Des 2026 dan bisa berubah. Halaman ini memakai cookie dan Meta Pixel, serta Cloudflare Web Analytics (tanpa cookie), untuk mengukur kunjungan dan menampilkan iklan yang relevan di Facebook &amp; Instagram.</p>
  </div>
 </footer>
 
@@ -366,5 +366,6 @@ if(/Android/i.test(navigator.userAgent)){
 addEventListener('claude:export',ev=>ev.detail.setRows('#rows',ALL.map(x=>({'Kategori':x.c,'No':x.v?x.no:'','Barang':x.n,'Link':x.u}))));
 }
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "61767cec4d2f4eceb45b362d8ed079be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
