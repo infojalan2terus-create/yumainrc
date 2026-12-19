@@ -103,9 +103,74 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14px}
 .steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:800 16px "Baloo 2";margin-bottom:6px}
 footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);font-size:13px}
+.cartb{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card)}
+.cartb span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font:800 11px/20px Nunito;text-align:center}
+.disc{position:absolute;right:0;top:0;background:#ffd424;color:#d0011b;font:800 12px/1 Nunito;padding:6px 6px 8px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.price .of b{display:flex;align-items:baseline;gap:4px}.price .of em,.pbox2 em{font:700 11px Nunito;font-style:normal;color:var(--acc)}
+.price .sp{font-size:12px}.price .sp s{opacity:.75}
+.vch{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.vch span{font-size:10px;font-weight:800;color:#00a58a;border:1px solid #00bfa580;background:#00bfa514;border-radius:3px;padding:1px 5px}
+.tks{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.tk{flex:none;display:grid;min-width:190px;padding:8px 14px 8px 18px;border-radius:8px;background:var(--card);border:1px dashed #00bfa5;position:relative;line-height:1.25}
+.tk::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:6px;background:#00bfa5;border-radius:8px 0 0 8px}
+.tk b{font-size:13px;color:#00a58a}.tk span{font-size:12px;font-weight:700}.tk small{font-size:11px;color:var(--mute)}
+.pbox2{background:linear-gradient(90deg,#fff1ef,#fff8f5);border-radius:14px;padding:12px 14px;margin:10px 0 8px;color:#241a22}
+.pbox2 .l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pbox2 .l1 b{font:800 30px/1 "Baloo 2",sans-serif;color:#ee4d2d;display:flex;align-items:baseline;gap:4px}
+.pbox2 .l1 s{color:#929292;font-size:15px}
+.pbox2 .disc{position:static;clip-path:none;border-radius:3px;padding:3px 5px;background:#ee4d2d;color:#fff}
+.pbox2 .l2{font-size:12px;font-weight:700;color:#6f6170;margin-top:4px}
+.ctext{width:100%;font:800 20px Nunito,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.ctext:focus{border-color:var(--acc);outline:none}
+.req,.auto{font-style:normal;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--acc2);color:var(--acc);margin-left:4px}
+.hint3{font-size:12px;color:var(--mute);margin:6px 0 0}
+.opts button:disabled{cursor:default;opacity:.55}.opts button[aria-pressed=true]:disabled{opacity:1}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.qty button{width:40px;height:38px;border:0;background:none;font-size:20px;font-weight:800;cursor:pointer}
+.qty b{min-width:40px;text-align:center;border-inline:1.5px solid var(--line);line-height:38px}
+.qty.sm button{width:32px;height:30px;font-size:17px}.qty.sm b{line-height:30px;min-width:32px}
+.qty .rm{width:auto!important;padding:0 10px;font-size:12px!important;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.btn.ghost2{background:var(--acc2);color:var(--acc);border:1.5px solid var(--acc)}
+.btn[aria-disabled=true]{opacity:.55}
+.miss{font-size:13px;font-weight:800;color:#d0011b;min-height:1.2em}
+.miss.sh{animation:shk .35s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#cart{display:none;max-width:720px;margin:auto;padding:12px 16px 40px}
+#store.ct .shelf,#store.ct .hero,#store.ct .how,#store.ct #detail{display:none!important}
+#store.ct #cart{display:block}
+#cart h1{font:800 28px/1.1 "Baloo 2",sans-serif;margin:4px 0 10px}
+#cart h2{font:800 20px "Baloo 2",sans-serif;margin:18px 0 6px}
+.empty{text-align:center;padding:30px 0;display:grid;justify-items:center;gap:6px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.prog .bar{position:relative;height:8px;border-radius:9px;background:var(--line)}
+.prog .bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#00bfa5,#26d07c);transition:width .3s}
+.prog .bar em{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.prog .bar em.on{border-color:#00bfa5;background:#00bfa5}
+.prog .bar em:last-child{margin-left:-16px}
+.prog p{margin:10px 0 0;font-size:13px}
+.lines{display:grid;gap:10px}
+.ln{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.ln img{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none}
+.li{display:flex;flex-direction:column;gap:3px;flex:1;font-size:13px}
+.li>b{font-size:14px;line-height:1.3}.li span{color:var(--mute)}
+.li details summary{cursor:pointer;color:var(--acc);font-weight:800;font-size:12px}
+.li pre{white-space:pre-wrap;font:11px/1.4 ui-monospace,Menlo,monospace;margin:4px 0;background:var(--soft);padding:6px 8px;border-radius:8px}
+.lp{display:flex;gap:6px;align-items:baseline}.lp b{color:#ee4d2d;font-size:15px}.lp s{color:var(--mute);font-size:12px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.sum .g{color:#00a58a;font-weight:800}
+.sum .tot{border-top:1px dashed var(--line);padding-top:8px}.sum .tot b{font:800 24px/1 "Baloo 2",sans-serif;color:#ee4d2d}
+#ship{display:grid;gap:10px}
+#ship label{display:grid;gap:4px;font-weight:800;font-size:13px;color:var(--mute)}
+#ship input,#ship textarea{font:600 15px Nunito,system-ui,sans-serif;color:var(--ink);padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);resize:vertical}
+#ship input:focus,#ship textarea:focus{border-color:var(--acc);outline:none}
+.btn.wa{background:#1fa855;min-height:54px;font-size:16px;margin-top:4px}
+#toast2{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper,#fff);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;transition:.25s;z-index:20;white-space:nowrap}
+#toast2.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast2 a{color:#ffb3cc!important;text-decoration:underline!important}
+#app .btn:disabled{opacity:.5}
 </style>
 <div id="store">
-  <div class="top"><div class="in"><a class="logo" href="#">Yumalab</a><a class="out" href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Toko Shopee</a></div></div>
+  <div class="top"><div class="in"><a class="logo" href="#">Yumalab</a><a class="out" href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Toko Shopee</a><a class="cartb" href="#keranjang" aria-label="Keranjang"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="cartN" hidden>0</span></a></div></div>
   <div class="hero"><div class="in">
     <div>
       <span class="kick">Custom nama · warnanya kamu yang pilih</span>
@@ -118,7 +183,8 @@ footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);fon
   </div></div>
   <div class="shelf" id="shelf">
     <h3>Etalase</h3>
-    <p class="sub">Semua produk Yumalab. Beli langsung lebih hemat 15% dari harga Shopee.</p>
+    <p class="sub">Semua produk Yumalab. Beli langsung lebih hemat 15% dari harga Shopee, plus voucher toko:</p>
+    <div class="tks" id="vbar"></div>
     <div class="cats" id="cats"></div>
     <div class="grid" id="grid"></div>
     <p class="hint2">Harga Shopee mengikuti harga di toko Shopee saat ini dan bisa berubah karena promo.</p>
@@ -127,11 +193,13 @@ footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);fon
     <h3>Cara pesan</h3>
     <div class="steps">
       <div><b>Pilih atau desain</b><br>Ambil yang ready, atau desain gantungan namamu sendiri.</div>
-      <div><b>Pilih cara beli</b><br>Lewat Shopee, atau beli langsung lewat WhatsApp lebih hemat.</div>
-      <div><b>Diproses & dikirim</b><br>Ready stock dikirim cepat, custom dibuat maksimal 5 hari.</div>
+      <div><b>Masukkan keranjang</b><br>Belanja makin banyak, voucher diskon dan gratis ongkir makin besar.</div>
+      <div><b>Pesan via WhatsApp</b><br>Pesanan terkirim lengkap. Admin balas total, rekening/QRIS, dan batas bayar.</div><div><b>Dikirim instan / same day</b><br>Ready stock dikirim cepat, custom dibuat maksimal 5 hari.</div>
     </div>
   </div>
   <div id="detail"></div>
+  <div id="cart"></div>
+  <div id="toast2" role="status"></div>
   <footer>Yumalab · Produk 3D print buatan sendiri, Bandung</footer>
 </div>
 <style>
@@ -209,11 +277,14 @@ dialog::backdrop{background:#000a}
       <div class="var"><span>Pilih varian Shopee<b id="vWarna"></b></span><span>Jumlah huruf<b id="vJml"></b></span></div>
       <pre id="txt"></pre>
       <div class="row">
-        <button class="btn" id="copy">Salin teks</button>
-        <a class="btn" id="shopee" href="https://shopee.co.id/product/285781950/52273384802" target="_blank" rel="noopener">Order di Shopee</a>
+        <button class="btn" id="buyDirect">Beli langsung</button>
+        <a class="btn ghost" id="shopee" href="https://shopee.co.id/product/285781950/52273384802" target="_blank" rel="noopener">Shopee</a>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn ghost" id="copy">Salin teks</button>
         <button class="btn ghost" id="save">Gambar</button>
       </div>
-      <div class="lab">Tempel teks di catatan pesanan. Pre-order, maks. 5 hari pengerjaan.</div>
+      <div class="lab">Beli langsung: masuk keranjang, lalu pesan via WhatsApp. Lewat Shopee: tempel teks di catatan pesanan. Pre-order, maks. 5 hari.</div>
     </div>
   </div>
   <div id="pal"><div class="t">Mewarnai: <em id="palFor"></em><span id="palNote"></span></div><div id="sw"></div></div>
@@ -415,7 +486,13 @@ function renderOrder(){
   const bs=[S.c1,S.c2].map(c=>c.id).filter(Boolean);t+=`BEAD : ${bs.length?bs.join(' dan '):'-'}\n`;
   t+=`MANIK: ${S.beads.map(nm).join(', ')}\nTALI: ${nm(S.tali)}\nRING: ${nm(S.ring)}`;
   $('txt').textContent=t;
+  const pr=window.yumaPOPrice?.($('vWarna').textContent,$('vJml').textContent);
+  $('buyDirect').textContent=pr?'Beli langsung · Rp'+pr.toLocaleString('id-ID'):'Beli langsung';
+  $('buyDirect').disabled=!n;
 }
+$('buyDirect').addEventListener('click',()=>{const L=letters();if(!L.length){toast('Tulis nama dulu');return}
+  window.dispatchEvent(new CustomEvent('yuma:add',{detail:{warna:$('vWarna').textContent,jml:$('vJml').textContent,name:L.join(''),spec:$('txt').textContent}}))});
+window.addEventListener('yuma:ready',()=>{try{renderOrder()}catch(e){}});
 function update(){renderControls();draw();try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
 
 $('heroName').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;S.name=v;S.mix={};$('name').value=v;update()});
@@ -479,18 +556,26 @@ if(hot?.ready)hot.ready(d=>boot(d));else boot(hot?.data);
 </script>
 <script>
 {
-const WA_NUMBER=''; // contoh: '6281234567890'
+const WA_NUMBER='6282312915175';
 const SHOP=285781950;
 const OFF=0.85;
+const VOUCHERS=[ // bertingkat: tingkat tertinggi yang tercapai yang berlaku
+ {min:100000,type:'diskon',val:5000,label:'Diskon Rp5.000',short:'Diskon 5RB'},
+ {min:200000,type:'ongkir',val:20000,label:'Gratis ongkir s/d Rp20.000',short:'Gratis ongkir 20RB'}];
+const SHIP=['Instan','Same day'];
 const CATS=[
  ['all','Semua'],['bag','Bag charm'],['clk','Clicker custom'],['fid','Clicker lucu'],
  ['isl','Islami'],['dek','Dekor rumah'],['mej','Meja & kerja'],['rc','RC & hobi']];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const rb=n=>n>=1000?Math.round(n/1000)+'RB':n;
 const img=(c,tn)=>'https://down-id.img.susercontent.com/file/'+(/^(id|sg|my|th|ph|vn|br)-/.test(c)?c:'id-11134207-'+c)+(tn?'_tn':'');
 const off=n=>Math.round(n*OFF/100)*100;
-let P=[],cat='all',sel={};
+const pct=(from,to)=>Math.round((1-to/from)*100);
+let P=[],cat='all',sel={},qty=1,cText='';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let CART=store.get('yl_cart',[]);let BUYER=store.get('yl_buyer',{nama:'',hp:'',alamat:'',kirim:''});
 function catOf(n){n=n.toLowerCase();
  if(/islami|kabah|ka.bah|zikir|dzikir|nabawi|aqsa|sedekah|sunnah|allah/.test(n))return'isl';
  if(/\bkc0[12]\b|\bcr01\b|keyboard clicker|clicker satisfying|mechanical keyboard/.test(n))return'clk';
@@ -504,18 +589,23 @@ function prep(r){
   const ms=models.map(([x,p,q])=>({x:String(x),p:p*100,q:q?q*100:0}));
   const eff=m=>m.q||m.p;
   const min=ms.reduce((a,m)=>eff(m)<eff(a)?m:a,ms[0]);
-  const c=catOf(n);
-  return {id,n,cg,ims:ims.split(' ').filter(Boolean),tiers:tiers.filter(t=>t[0]||t[1][0]),ms,pre,d,c,
-    custom:c==='bag'||c==='clk'||/custom|custome|inisial/i.test(n),gen:c==='bag'&&/nama/i.test(n),
+  const c=catOf(n),T=tiers.filter(t=>t[0]||t[1][0]);
+  const needText=/custom|inisial|nama/i.test(n);
+  const lt=needText?T.findIndex(t=>/huruf|karakter/i.test(t[0])):-1;
+  return {id,n,cg,ims:ims.split(' ').filter(Boolean),tiers:T,ms,pre,d,c,needText,lt,
+    custom:c==='bag'||c==='clk'||needText,gen:c==='bag'&&/nama/i.test(n),
     min,eff,short:shortName(n)}
 }
 function shortName(n){return n.replace(/^(yumalab\.id|yumalab|YUMALAB\.ID|YUMALAB|YumaLab)\s*/i,'').replace(/\s*[|\/].*$/,'').trim()}
+const normal=m=>m.p; // harga normal Shopee (sebelum promo Shopee)
 function card(p){
-  const e=p.eff(p.min),sp=p.min.q?`<s>${rp(p.min.p)}</s> ${rp(p.min.q)}`:rp(p.min.p);
-  const many=p.ms.length>1&&new Set(p.ms.map(p.eff)).size>1;
-  return `<a class="pc" href="#p-${p.id}"><div class="im"><img loading="lazy" src="${img(p.ims[0],1)}" alt="${esc(p.short)}"><div class="badges">${p.custom?'<span class="bd c">Bisa custom</span>':''}${p.pre?'<span class="bd po">PO</span>':''}</div></div>
-  <div class="b"><div class="nm">${esc(p.short)}</div><div class="price"><div class="sp">Shopee ${many?'mulai ':''}${sp}</div>
-  <div class="of"><b>${rp(off(e))}</b><small>beli langsung</small></div></div></div></a>`}
+  const m=p.min,e=p.eff(m),o=off(e),many=p.ms.length>1&&new Set(p.ms.map(p.eff)).size>1;
+  return `<a class="pc" href="#p-${p.id}"><div class="im"><img loading="lazy" src="${img(p.ims[0],1)}" alt="${esc(p.short)}"><span class="disc">-${pct(normal(m),o)}%</span><div class="badges">${p.custom?'<span class="bd c">Bisa custom</span>':''}${p.pre?'<span class="bd po">PO</span>':''}</div></div>
+  <div class="b"><div class="nm">${esc(p.short)}</div><div class="price">
+  <div class="of"><b>${many?'<em>mulai</em>':''}${rp(o)}</b></div>
+  <div class="sp"><s>${rp(normal(m))}</s>${m.q?` · di Shopee ${rp(m.q)}`:''}</div>
+  <div class="vch">${VOUCHERS.map(v=>`<span>${v.short}</span>`).join('')}</div></div></div></a>`}
+function vstrip(){return VOUCHERS.map(v=>`<div class="tk"><b>${v.type==='ongkir'?'Gratis Ongkir':'Diskon'}</b><span>${v.type==='ongkir'?'Potongan ongkir s/d '+rp(v.val):'Potongan '+rp(v.val)}</span><small>Min. belanja ${rp(v.min)}</small></div>`).join('')}
 function renderShelf(){
   const counts={};P.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);counts.all=P.length;
   $('cats').innerHTML=CATS.filter(([k])=>counts[k]).map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cat}">${l}<b>${counts[k]}</b></button>`).join('');
@@ -524,42 +614,137 @@ function renderShelf(){
   $('grid').innerHTML=list.map(card).join('');
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;renderShelf()});
-function model(p){const key=p.tiers.map((t,i)=>sel[i]??0).join('.');return p.ms.find(m=>m.x===key)||p.ms.find(m=>m.x===String(sel[0]??0))||p.min}
+// ---------- varian ----------
+function optMatches(label,n){const s=String(label).replace(/[^\d-]/g,'');if(!s)return false;
+  if(s.includes('-')){const [a,b]=s.split('-').map(Number);return n>=a&&n<=b}return +s===n}
+function autoLetterTier(p){if(p.lt<0)return;const n=cText.replace(/[^A-Z]/g,'').length;
+  const j=p.tiers[p.lt][1].findIndex(o=>optMatches(o,n));if(n&&j>=0)sel[p.lt]=j;else delete sel[p.lt]}
+const tierDone=(p,i)=>p.tiers[i][1].length===1||sel[i]!=null;
+function model(p){const key=p.tiers.map((t,i)=>t[1].length===1?0:sel[i]).join('.');
+  if(p.tiers.some((t,i)=>!tierDone(p,i)))return null;
+  return p.ms.find(m=>m.x===key)||(p.tiers.length<=1?p.ms.find(m=>m.x===String(sel[0]??0)):null)}
+function missing(p){
+  if(p.needText&&!cText.replace(/[^A-Z]/g,''))return 'Tulis nama/huruf custom dulu';
+  if(p.lt>=0&&sel[p.lt]==null&&cText){const mx=Math.max(...p.tiers[p.lt][1].map(o=>+String(o).replace(/[^\d-]/g,'').split('-').pop()||0));return `Maksimal ${mx} huruf`}
+  const i=p.tiers.findIndex((t,i)=>!tierDone(p,i));if(i>=0)return 'Pilih '+(p.tiers[i][0]||'varian').replace(/^pilihan\s*/i,'').toLowerCase()+' dulu';
+  if(!model(p))return 'Varian ini tidak tersedia';return ''}
 function renderDetail(id){
   const p=P.find(x=>String(x.id)===String(id));if(!p){location.hash='';return}
-  const m=model(p),e=p.eff(m),o=off(e);
+  const m=model(p),show=m||p.min,e=p.eff(show),o=off(e),many=!m&&p.ms.length>1&&new Set(p.ms.map(p.eff)).size>1;
   const gal=[...p.ims];p.tiers.forEach(t=>(t[2]||[]).forEach(c=>{if(c&&!gal.includes(c))gal.push(c)}));
-  const vname=p.tiers.map((t,i)=>t[1][sel[i]??0]).filter(Boolean).join(', ');
-  const shopee=`https://shopee.co.id/product/${SHOP}/${p.id}`;
-  const msg=`Halo Yumalab, saya mau beli langsung:\n${p.short}${vname?'\nVarian: '+vname:''}\nHarga: ${rp(o)}\n(dari website)`;
-  const wa=WA_NUMBER?`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`:'';
+  const shopee=`https://shopee.co.id/product/${SHOP}/${p.id}`;const miss=missing(p);
   $('detail').innerHTML=`<a class="back" href="#">← Etalase</a>
   <div class="dwrap"><div><div class="gal" id="gal">${gal.map((c,i)=>`<img src="${img(c)}" alt="${esc(p.short)} foto ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div>
   <div class="dots" id="dots">${gal.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>
   <div><div class="badges" style="display:flex;gap:6px">${p.custom?'<span class="bd c">Bisa custom</span>':'<span class="bd">Ready stock</span>'}${p.pre?`<span class="bd po">PO ${p.pre} hari</span>`:''}</div>
   <h1>${esc(p.short)}</h1>
-  <div class="pbox"><div><span>Harga Shopee</span><b>${rp(e)}</b>${m.q?`<span><s>${rp(m.p)}</s></span>`:''}</div>
-  <div class="of"><span>Beli langsung</span><b>${rp(o)}</b></div>
-  <div class="save">Hemat ${rp(e-o)} kalau beli langsung</div></div>
-  ${p.tiers.map((t,i)=>`<div class="vt">${esc(t[0]||'Pilihan')}</div><div class="opts">${t[1].map((o,j)=>{const im=(t[2]||[])[j];return `<button data-t="${i}" data-o="${j}" class="${im?'':'noimg'}" aria-pressed="${(sel[i]??0)===j}">${im?`<img src="${img(im,1)}" alt="">`:''}${esc(o)}</button>`}).join('')}</div>`).join('')}
+  <div class="pbox2"><div class="l1"><b>${many?'<em>mulai</em>':''}${rp(o)}</b><s>${rp(normal(show))}</s><span class="disc">-${pct(normal(show),o)}%</span></div>
+  <div class="l2">Harga di Shopee ${rp(e)} · beli langsung hemat ${rp(e-o)}</div></div>
+  <div class="tks">${vstrip()}</div>
+  ${p.needText?`<div class="vt">Nama / huruf custom <i class="req">wajib</i></div><input id="ctext" class="ctext" maxlength="${p.lt>=0?12:20}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(cText)}" placeholder="Contoh: SYIFA" aria-label="Nama atau huruf custom"><div class="hint3">Huruf A–Z saja, persis seperti yang mau dicetak.${p.lt>=0?' Jumlah huruf dipilih otomatis.':''}</div>`:''}
+  ${p.tiers.map((t,i)=>t[1].length===1?'':`<div class="vt">${esc(t[0]||'Pilihan')}${i===p.lt?' <i class="auto">otomatis</i>':''}</div><div class="opts">${t[1].map((op,j)=>{const im=(t[2]||[])[j];return `<button data-t="${i}" data-o="${j}" class="${im?'':'noimg'}" aria-pressed="${sel[i]===j}" ${i===p.lt?'disabled':''}>${im?`<img src="${img(im,1)}" alt="">`:''}${esc(op)}</button>`}).join('')}</div>`).join('')}
+  <div class="vt">Jumlah</div><div class="qty"><button data-q="-1" aria-label="Kurangi">−</button><b id="qn">${qty}</b><button data-q="1" aria-label="Tambah">+</button></div>
   <div class="acts">
-   ${p.gen?'<a class="btn" href="#bag-charm">Desain custom sendiri</a>':''}
-   ${wa?`<a class="btn ${p.gen?'dark':''}" href="${wa}" target="_blank" rel="noopener">Beli langsung · ${rp(o)}</a>`:`<span class="btn ghost" style="cursor:default">Beli langsung ${rp(o)} · nomor WA segera</span>`}
+   ${p.gen?'<a class="btn ghost" href="#bag-charm">Desain warna sendiri (huruf, beads, tali, ring)</a>':''}
+   <div class="two"><button class="btn ghost2" id="addc" ${miss?'aria-disabled="true"':''}>+ Keranjang</button><button class="btn" id="buyn" ${miss?'aria-disabled="true"':''}>Beli langsung ${m?rp(o*qty):''}</button></div>
+   <div class="miss" id="miss">${miss}</div>
    <a class="btn ghost" href="${shopee}" target="_blank" rel="noopener">Beli di Shopee · ${rp(e)}</a>
   </div>
   <div class="vt">Deskripsi singkat</div><div class="desc">${esc(p.d)}… <a href="${shopee}" target="_blank" rel="noopener" style="color:var(--acc);font-weight:800">Baca lengkap di Shopee</a></div>
   </div></div>`;
   const g=$('gal');g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+  const ct=$('ctext');if(ct)ct.addEventListener('input',()=>{const v=ct.value.toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').replace(/^ /,'');if(v!==ct.value)ct.value=v;cText=v;autoLetterTier(p);
+    const pos=ct.selectionStart;rerender();const n=$('ctext');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
 }
-$('detail').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)return;sel[+b.dataset.t]=+b.dataset.o;
-  const id=location.hash.slice(3);const y=scrollY;renderDetail(id);scrollTo(0,y);
-  const p=P.find(x=>String(x.id)===id);const im=(p.tiers[+b.dataset.t][2]||[])[+b.dataset.o];
-  if(im){const g=$('gal');const idx=[...g.children].findIndex(x=>x.src===img(im));if(idx>=0)g.scrollTo({left:idx*g.clientWidth})}});
+function rerender(){const id=location.hash.slice(3);const y=scrollY;const gx=$('gal')?.scrollLeft||0;renderDetail(id);scrollTo(0,y);const g=$('gal');if(g)g.scrollLeft=gx}
+$('detail').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]');if(q){qty=Math.max(1,Math.min(99,qty+ +q.dataset.q));rerender();return}
+  const b=e.target.closest('.opts button');if(b&&!b.disabled){sel[+b.dataset.t]=+b.dataset.o;rerender();
+    const p=P.find(x=>String(x.id)===location.hash.slice(3));const im=(p.tiers[+b.dataset.t][2]||[])[+b.dataset.o];
+    if(im){const g=$('gal');const idx=[...g.children].findIndex(x=>x.src===img(im));if(idx>=0)g.scrollTo({left:idx*g.clientWidth})}return}
+  const a=e.target.closest('#addc,#buyn');if(!a)return;
+  const p=P.find(x=>String(x.id)===location.hash.slice(3));const miss=missing(p);
+  if(miss){const mm=$('miss');mm.classList.remove('sh');void mm.offsetWidth;mm.classList.add('sh');$('ctext')&&!cText&&$('ctext').focus();return}
+  const m=model(p);const vname=p.tiers.map((t,i)=>t[1].length===1?'':t[1][sel[i]]).filter(Boolean).join(', ');
+  addItem({pid:p.id,name:p.short,thumb:p.ims[0],variant:vname,text:p.needText?cText.trim():'',spec:'',price:off(p.eff(m)),shopee:p.eff(m),qty,pre:p.pre});
+  if(a.id==='buyn')location.hash='#keranjang';else toast2('Masuk keranjang');
+});
+// ---------- keranjang ----------
+const sameLine=(a,b)=>a.pid===b.pid&&a.variant===b.variant&&a.text===b.text&&a.spec===b.spec;
+function addItem(it){const f=CART.find(x=>sameLine(x,it));if(f)f.qty=Math.min(99,f.qty+it.qty);else CART.push(it);save();badge()}
+function save(){store.set('yl_cart',CART)}
+function badge(){const n=CART.reduce((a,x)=>a+x.qty,0);$('cartN').textContent=n;$('cartN').hidden=!n}
+function totals(){const sub=CART.reduce((a,x)=>a+x.price*x.qty,0);
+  const v=[...VOUCHERS].reverse().find(v=>sub>=v.min)||null;const next=VOUCHERS.find(v=>sub<v.min)||null;
+  const disc=v&&v.type==='diskon'?v.val:0;return {sub,v,next,disc,total:sub-disc}}
+function progress(t){const top=VOUCHERS[VOUCHERS.length-1].min,w=Math.min(100,t.sub/top*100);
+  return `<div class="prog"><div class="bar"><i style="width:${w}%"></i>${VOUCHERS.map(v=>`<em style="left:${v.min/top*100}%" class="${t.sub>=v.min?'on':''}"></em>`).join('')}</div>
+  <p>${t.next?`Tambah <b>${rp(t.next.min-t.sub)}</b> lagi untuk dapat <b>${t.next.label}</b>${t.v?` (sekarang: ${t.v.label})`:''}`:`Kamu dapat <b>${t.v.label}</b>`}</p></div>`}
+function renderCart(){
+  const t=totals(),el=$('cart');
+  if(!CART.length){el.innerHTML=`<a class="back" href="#">← Etalase</a><h1>Keranjang</h1><div class="empty"><p>Keranjang masih kosong.</p><a class="btn" href="#" style="max-width:260px">Lihat etalase</a></div><div class="tks">${vstrip()}</div>`;return}
+  el.innerHTML=`<a class="back" href="#">← Lanjut belanja</a><h1>Keranjang</h1>
+  ${progress(t)}
+  <div class="lines">${CART.map((x,i)=>`<div class="ln"><img src="${img(x.thumb,1)}" alt=""><div class="li"><b>${esc(x.name)}</b>
+   ${x.variant?`<span>${esc(x.variant)}</span>`:''}${x.text?`<span>Nama: <strong>${esc(x.text)}</strong></span>`:''}${x.spec?`<details><summary>Detail desain</summary><pre>${esc(x.spec)}</pre></details>`:''}
+   <div class="lp"><b>${rp(x.price)}</b><s>${rp(x.shopee)}</s></div>
+   <div class="qty sm"><button data-i="${i}" data-d="-1" aria-label="Kurangi">−</button><b>${x.qty}</b><button data-i="${i}" data-d="1" aria-label="Tambah">+</button><button class="rm" data-rm="${i}">Hapus</button></div></div></div>`).join('')}</div>
+  <div class="sum"><div><span>Subtotal (${CART.reduce((a,x)=>a+x.qty,0)} barang)</span><b>${rp(t.sub)}</b></div>
+   ${t.disc?`<div class="g"><span>Voucher ${t.v.label}</span><b>−${rp(t.disc)}</b></div>`:''}
+   ${t.v&&t.v.type==='ongkir'?`<div class="g"><span>Voucher gratis ongkir</span><b>s/d −${rp(t.v.val)}</b></div>`:''}
+   <div class="tot"><span>Total produk</span><b>${rp(t.total)}</b></div>
+   <p class="hint3">Ongkir (instan / same day) dihitung admin dari alamatmu${t.v&&t.v.type==='ongkir'?`, lalu dipotong voucher s/d ${rp(t.v.val)}. Kalau ongkir lebih dari itu, kekurangannya ditanggung pembeli`:''}. Admin membalas total akhir, nomor rekening/QRIS, dan batas waktu bayar.</p></div>
+  <h2>Data pengiriman</h2>
+  <form id="ship" novalidate>
+   <label>Nama penerima<input name="nama" autocomplete="name" value="${esc(BUYER.nama)}" required></label>
+   <label>Nomor WhatsApp<input name="hp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(BUYER.hp)}" required></label>
+   <label>Alamat lengkap<textarea name="alamat" rows="3" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos" required>${esc(BUYER.alamat)}</textarea></label>
+   <div class="vt" style="margin-top:4px">Pengiriman</div><div class="opts">${SHIP.map(s=>`<button type="button" class="noimg" data-ship="${s}" aria-pressed="${BUYER.kirim===s}">${s}</button>`).join('')}</div>
+   <div class="miss" id="fmiss"></div>
+   <button class="btn wa" type="submit">Pesan via WhatsApp · ${rp(t.total)}</button>
+   <p class="hint3">Pesananmu terkirim sebagai pesan WhatsApp dengan format lengkap. Tidak perlu mengetik apa-apa lagi.</p>
+  </form>`;
+}
+$('cart').addEventListener('click',e=>{
+  const d=e.target.closest('[data-d]');if(d){const x=CART[+d.dataset.i];x.qty=Math.max(1,Math.min(99,x.qty+ +d.dataset.d));save();badge();keep(renderCart);return}
+  const r=e.target.closest('[data-rm]');if(r){CART.splice(+r.dataset.rm,1);save();badge();keep(renderCart);return}
+  const s=e.target.closest('[data-ship]');if(s){BUYER.kirim=s.dataset.ship;readForm();store.set('yl_buyer',BUYER);keep(renderCart)}});
+$('cart').addEventListener('input',e=>{if(e.target.form){readForm();store.set('yl_buyer',BUYER)}});
+$('cart').addEventListener('submit',e=>{e.preventDefault();readForm();store.set('yl_buyer',BUYER);
+  const miss=!BUYER.nama?'Isi nama penerima':BUYER.hp.replace(/\D/g,'').length<9?'Isi nomor WhatsApp yang benar':BUYER.alamat.length<15?'Isi alamat lengkap':!BUYER.kirim?'Pilih pengiriman: Instan atau Same day':'';
+  if(miss){const f=$('fmiss');f.textContent=miss;f.classList.remove('sh');void f.offsetWidth;f.classList.add('sh');return}
+  location.href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(orderText())}`});
+function readForm(){const f=$('ship');if(!f)return;BUYER.nama=f.nama.value.trim();BUYER.hp=f.hp.value.trim();BUYER.alamat=f.alamat.value.trim()}
+function keep(fn){const y=scrollY;fn();scrollTo(0,y)}
+function orderCode(){const d=new Date(),p=n=>String(n).padStart(2,'0');return 'YL'+p(d.getDate())+p(d.getMonth()+1)+'-'+Math.floor(1000+Math.random()*9000)}
+function orderText(){const t=totals(),L=[];
+  L.push(`*PESANAN WEBSITE YUMALAB* (${orderCode()})`,'',`Nama: ${BUYER.nama}`,`WhatsApp: ${BUYER.hp}`,`Alamat: ${BUYER.alamat}`,`Pengiriman: ${BUYER.kirim}`,'','*Produk:*');
+  CART.forEach((x,i)=>{L.push(`${i+1}. ${x.name} (ID ${x.pid})`);if(x.variant)L.push(`   Varian: ${x.variant}`);if(x.text)L.push(`   Nama custom: ${x.text}`);
+    if(x.spec)x.spec.split('\n').forEach(s=>L.push('   '+s));L.push(`   ${x.qty} x ${rp(x.price)} = ${rp(x.qty*x.price)}`)});
+  L.push('',`Subtotal: ${rp(t.sub)}`);
+  if(t.disc)L.push(`Voucher ${t.v.label}: -${rp(t.disc)}`);
+  L.push(`*Total produk: ${rp(t.total)}*`);
+  L.push(t.v&&t.v.type==='ongkir'?`Ongkir: menunggu hitungan admin, dipotong voucher gratis ongkir s/d ${rp(t.v.val)}`:'Ongkir: menunggu hitungan admin');
+  if(CART.some(x=>x.pre))L.push('Ada produk PO: dikerjakan maks. 5 hari setelah pembayaran.');
+  L.push('','Mohon kirim total akhir, nomor rekening/QRIS, dan batas waktu pembayaran. Terima kasih.');
+  return L.join('\n')}
+let tH;function toast2(m){const t=$('toast2');t.innerHTML=`${esc(m)} · <a href="#keranjang">Lihat keranjang</a>`;t.classList.add('on');clearTimeout(tH);tH=setTimeout(()=>t.classList.remove('on'),2600)}
+// ---------- dari generator bag charm ----------
+const PO_ID=52273384802;
+function poModel(w,j){const p=P.find(x=>x.id===PO_ID);if(!p)return null;const a=p.tiers[0][1].indexOf(w),b=p.tiers[1][1].indexOf(j);if(a<0||b<0)return null;return {p,m:p.ms.find(m=>m.x===a+'.'+b)}}
+window.yumaPOPrice=(w,j)=>{const r=poModel(w,j);return r&&r.m?off(r.p.eff(r.m)):0};
+window.addEventListener('yuma:add',e=>{const d=e.detail,r=poModel(d.warna,d.jml);if(!r||!r.m){alert('Varian belum tersedia, coba lagi sebentar.');return}
+  addItem({pid:PO_ID,name:'Bag Charm Custom Nama PO (desain website)',thumb:r.p.ims[0],variant:d.warna+', '+d.jml+' huruf',text:d.name,spec:d.spec.split('\n').filter(l=>!/^NAMA:/.test(l)).join('\n'),price:off(r.p.eff(r.m)),shopee:r.p.eff(r.m),qty:1,pre:r.p.pre});
+  location.hash='#keranjang'});
+// ---------- routing ----------
 function sroute(){const h=location.hash;const st=$('store');
-  if(h.startsWith('#p-')){sel={};st.classList.add('dt');renderDetail(h.slice(3));scrollTo(0,0)}
+  st.classList.toggle('ct',h==='#keranjang');
+  if(h==='#keranjang'){st.classList.remove('dt');renderCart();scrollTo(0,0)}
+  else if(h.startsWith('#p-')){sel={};qty=1;cText='';st.classList.add('dt');renderDetail(h.slice(3));scrollTo(0,0)}
   else{const was=st.classList.contains('dt');st.classList.remove('dt');if(was)$('shelf').scrollIntoView()}}
 addEventListener('hashchange',sroute);
-fetch('products.json').then(r=>r.json()).then(d=>{P=d.map(prep);renderShelf();sroute()}).catch(()=>{$('grid').innerHTML='<p class="sub">Etalase belum bisa dimuat.</p>'});
+$('vbar').innerHTML=vstrip();badge();
+fetch('products.json').then(r=>r.json()).then(d=>{P=d.map(prep);renderShelf();sroute();window.dispatchEvent(new Event('yuma:ready'))}).catch(()=>{$('grid').innerHTML='<p class="sub">Etalase belum bisa dimuat.</p>'});
 }
 </script>
 </body>
