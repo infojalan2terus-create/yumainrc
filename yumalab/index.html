@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yumalab custom</title>
-<meta name="claude:search" content="Toko custom Yumalab dengan katalog produk pre-order dan generator warna untuk gantungan kunci bag charm custom nama dari huruf 3D print, tali paracord, manik, dan beads berkode B1 sampai B26. Pembeli mengetik nama, memilih warna huruf, beads, manik, dan tali dalam satu layar HP, lalu melihat simulasi produk di atas alas potong gelap. Hasilnya berupa teks pesanan siap salin dan tombol ke halaman produk di Shopee. Mirip konfigurator produk atau color picker.">
+<title>Yumalab · gantungan nama custom & produk 3D print</title>
+<meta name="claude:search" content="Toko Yumalab: etalase semua produk 3D print (bag charm, clicker, dekor rumah, produk Islami, RC) dengan harga Shopee dan harga beli langsung, plus generator warna untuk gantungan kunci bag charm custom nama dari huruf 3D print, tali paracord, manik, dan beads berkode B1 sampai B26. Pembeli mengetik nama, memilih warna huruf, beads, manik, dan tali dalam satu layar HP, lalu melihat simulasi produk di atas alas potong gelap. Hasilnya berupa teks pesanan siap salin dan tombol ke halaman produk di Shopee. Mirip konfigurator produk atau color picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,69 +22,117 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </head>
 <body>
 <style>
-#store .card,#store .top a{color:inherit}
-.top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto;padding:14px 16px}
-.logo{font:800 28px/1 "Baloo 2",sans-serif;color:var(--acc);text-decoration:none;flex:1}
-.top a.out{font-weight:800;font-size:14px;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 14px}
+#store{--paper:light-dark(#fbf8f5,#151217);--soft:light-dark(#f3ece6,#211c24)}
+#store{background:var(--paper);min-height:100vh}
+#store a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:10px;max-width:1100px;margin:auto;padding:10px 16px}
+.logo{font:800 26px/1 "Baloo 2",sans-serif;color:var(--acc)!important;flex:1}
+.top .out{font-weight:800;font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--card)}
 .hero{background:var(--mat);color:#fff}
-.hero .in{max-width:1100px;margin:auto;padding:22px 16px 26px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding:44px 16px}}
-.hero h2{font:800 clamp(34px,7vw,52px)/1.02 "Baloo 2",sans-serif;margin:0}
-.hero p{color:#d8cfd5;margin:10px 0 16px;max-width:46ch}
+.hero .in{max-width:1100px;margin:auto;padding:22px 16px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding:40px 16px}}
+.hero .kick{display:inline-block;font-size:12px;font-weight:800;color:#ffb3cc;background:#ffffff14;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.hero h2{font:800 clamp(32px,7vw,50px)/1.02 "Baloo 2",sans-serif;margin:0}
+.hero p{color:#d8cfd5;margin:8px 0 14px;max-width:46ch}
 .try{display:flex;gap:8px;flex-wrap:wrap}
-.try .btn{flex:1 1 160px;min-height:50px}.try input{flex:1 1 180px;font:800 20px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:14px;border:2px solid #444;background:#2a2c30;color:#fff;min-height:50px}
+.try input{flex:1 1 170px;font:800 19px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:14px;border:2px solid #444;background:#2a2c30;color:#fff;min-height:50px}
+.try .btn{flex:1 1 150px;min-height:50px}
 .hero canvas{width:100%;height:auto;display:block;border-radius:14px}
-.sec{max-width:1100px;margin:auto;padding:34px 16px 6px}
-.sec h3{font:800 30px/1.05 "Baloo 2",sans-serif;margin:0 0 4px}
-.sec>p{color:var(--mute);margin:0 0 16px}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
-.card .pic{background:var(--mat);aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font:800 22px "Baloo 2",sans-serif}
-.card .pic img{width:94%;height:auto}
-.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card b{font-size:18px}
-.tag{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--acc2);color:var(--acc)}
-.tag.soon{background:var(--line);color:var(--mute)}
-.card .go{margin-top:auto;font-weight:800;color:var(--acc)}
+.perks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.perks span{font-size:12px;font-weight:700;color:#cfc4cb;border:1px solid #ffffff26;border-radius:999px;padding:4px 10px}
+.shelf{max-width:1100px;margin:auto;padding:22px 16px 10px}
+.shelf h3{font:800 28px/1.05 "Baloo 2",sans-serif;margin:0}
+.shelf .sub{color:var(--mute);margin:4px 0 12px;font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;position:sticky;top:51px;z-index:4;background:var(--paper)}
+.cats button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cats b{font-weight:700;opacity:.55;margin-left:4px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pc{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .15s}
+.pc:hover{transform:translateY(-2px)}
+.pc .im{aspect-ratio:1;background:var(--soft);position:relative}
+.pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .badges{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.bd{font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;background:#fff;color:#241a22;box-shadow:0 1px 4px #0002}
+.bd.c{background:var(--acc);color:#fff}
+.bd.po{background:#241a22;color:#fff}
+.pc .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .nm{font-weight:700;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.price{margin-top:auto}
+.price .sp{font-size:12px;color:var(--mute)}
+.price .sp s{opacity:.7}
+.price .of{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price .of b{font:800 19px/1.1 "Baloo 2",sans-serif;color:var(--acc)}
+.price .of small{font-size:11px;font-weight:800;color:var(--acc);background:var(--acc2);border-radius:6px;padding:1px 6px}
+.hint2{font-size:12px;color:var(--mute);margin:10px 0 0}
+/* detail */
+#detail{display:none;max-width:1100px;margin:auto;padding:12px 16px 40px}
+#store.dt .shelf,#store.dt .hero,#store.dt .how,#store.dt .ready{display:none}
+#store.dt #detail{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;min-height:40px}
+.dwrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.dwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;background:var(--soft);scrollbar-width:none}
+.gal img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+#detail h1{font:800 clamp(22px,4vw,30px)/1.15 "Baloo 2",sans-serif;margin:4px 0 8px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pbox div{display:flex;flex-direction:column;gap:2px}
+.pbox span{font-size:12px;font-weight:700;color:var(--mute)}
+.pbox b{font:800 22px/1.1 "Baloo 2",sans-serif}
+.pbox .of b{color:var(--acc)}
+.pbox .save{grid-column:1/-1;font-size:13px;font-weight:800;color:var(--acc);background:var(--acc2);border-radius:10px;padding:6px 10px}
+.vt{font-weight:800;font-size:13px;margin:12px 0 6px;color:var(--mute)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{min-height:40px;padding:4px 12px 4px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.opts button.noimg{padding:4px 12px}
+.opts button img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.opts button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.acts{display:grid;gap:8px;margin:16px 0}
+.acts .btn{min-height:50px;font-size:15px}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.desc{white-space:pre-wrap;color:var(--mute);font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.how{max-width:1100px;margin:auto;padding:26px 16px 6px}
+.how h3{font:800 26px/1.05 "Baloo 2",sans-serif;margin:0 0 10px}
 .steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
-.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px "Baloo 2";margin-bottom:8px}
-.ready{background:var(--acc);color:#fff;margin-top:34px}
-.ready .in{max-width:1100px;margin:auto;padding:28px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.ready h3{font:800 28px/1.05 "Baloo 2",sans-serif;margin:0;flex:1 1 260px}
-.ready .in a{background:#fff;color:var(--acc);font-weight:800;text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center}
-footer{max-width:1100px;margin:auto;padding:20px 16px 30px;color:var(--mute);font-size:13px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:800 16px "Baloo 2";margin-bottom:6px}
+footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);font-size:13px}
 </style>
 <div id="store">
-  <div class="top"><a class="logo" href="#">Yumalab</a><a class="out" href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Toko Shopee</a></div>
+  <div class="top"><div class="in"><a class="logo" href="#">Yumalab</a><a class="out" href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Toko Shopee</a></div></div>
   <div class="hero"><div class="in">
     <div>
-      <h2>Gantungan nama, warnanya kamu yang pilih.</h2>
-      <p>Ketik nama, atur warna huruf, beads, dan tali. Lihat hasilnya dulu sebelum pesan.</p>
-      <div class="try"><input id="heroName" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Ketik nama"><a class="btn" href="#bag-charm">Desain sekarang</a></div>
+      <span class="kick">Custom nama · warnanya kamu yang pilih</span>
+      <h2>Gantungan nama, desain sendiri sebelum dibeli.</h2>
+      <p>Ketik nama, lihat langsung jadinya. Atur warna huruf, beads, tali, dan ring sesukamu.</p>
+      <div class="try"><input id="heroName" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Ketik nama"><a class="btn" href="#bag-charm">Desain punyamu</a></div>
+      <div class="perks"><span>Huruf 3D print</span><span>26 pilihan beads</span><span>Dibuat di Bandung</span></div>
     </div>
     <canvas id="heroCv" width="600" height="250" aria-label="Contoh bag charm"></canvas>
   </div></div>
-  <div class="sec">
-    <h3>Produk custom</h3>
-    <p>Dibuat sesuai pesanan (pre-order). Pengerjaan maksimal 5 hari.</p>
-    <div class="cards">
-      <a class="card" href="#bag-charm"><div class="pic"><img id="cardImg" alt="Bag charm custom nama"></div><div class="b"><span class="tag">Bisa didesain</span><b>Bag charm nama paracord</b><span>Huruf 3D, 26 pilihan beads, tali dan ring bebas warna.</span><span class="go">Mulai desain →</span></div></a>
-      <div class="card"><div class="pic">Clicker nama</div><div class="b"><span class="tag soon">Segera hadir</span><b>Clicker keyboard nama</b><span>Gantungan clicker yang bunyi klik, dengan nama kamu.</span></div></div>
-      <div class="card"><div class="pic">Backcam nama</div><div class="b"><span class="tag soon">Segera hadir</span><b>Backcam custom nama</b><span>Hiasan nama untuk bagian belakang HP.</span></div></div>
-    </div>
+  <div class="shelf" id="shelf">
+    <h3>Etalase</h3>
+    <p class="sub">Semua produk Yumalab. Beli langsung lebih hemat 15% dari harga Shopee.</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint2">Harga Shopee mengikuti harga di toko Shopee saat ini dan bisa berubah karena promo.</p>
   </div>
-  <div class="sec">
+  <div class="how">
     <h3>Cara pesan</h3>
-    <p>Tiga langkah, bayar dan kirim tetap lewat Shopee.</p>
     <div class="steps">
-      <div><b>Desain di sini</b><br>Pilih nama, warna, beads, tali, dan ring.</div>
-      <div><b>Salin teks pesanan</b><br>Generator membuatkan teks dan varian yang harus dipilih.</div>
-      <div><b>Checkout di Shopee</b><br>Pilih varian, tempel teks di catatan, lalu bayar.</div>
+      <div><b>Pilih atau desain</b><br>Ambil yang ready, atau desain gantungan namamu sendiri.</div>
+      <div><b>Pilih cara beli</b><br>Lewat Shopee, atau beli langsung lewat WhatsApp lebih hemat.</div>
+      <div><b>Diproses & dikirim</b><br>Ready stock dikirim cepat, custom dibuat maksimal 5 hari.</div>
     </div>
   </div>
-  <div class="ready"><div class="in"><h3>Mau yang langsung kirim? Cek barang ready stock.</h3><a href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Lihat ready stock</a></div></div>
-  <footer>Yumalab · Bandung · Produk 3D print buatan sendiri</footer>
+  <div id="detail"></div>
+  <footer>Yumalab · Produk 3D print buatan sendiri, Bandung</footer>
 </div>
 <style>
 #app{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column}
@@ -317,7 +365,6 @@ function draw(){
   cx.fillStyle='rgba(255,255,255,.5)';cx.font=`800 ${3.4*MM}px "Baloo 2",sans-serif`;cx.textAlign='right';
   cx.fillText('yumalab.id',W-3*MM,H-2.5*MM);
   const hc=$('heroCv');hc.width=W;hc.height=H;hc.getContext('2d').drawImage(cv,0,0);
-  if(!$('cardImg').src)$('cardImg').src=cv.toDataURL('image/png');
 }
 
 function targetInfo(t){
@@ -424,10 +471,95 @@ function boot(saved){
     return Promise.all(w);
   }).then(()=>{update();document.fonts?.ready?.then(draw)});
 }
-function route(){document.body.classList.toggle('gen',location.hash==='#bag-charm');if(location.hash==='#bag-charm')draw();else scrollTo(0,0)}
+function route(){const g=location.hash==='#bag-charm';document.body.classList.toggle('gen',g);if(g){draw();scrollTo(0,0)}}
 addEventListener('hashchange',route);route();
 const hot=window.claude?.hot;
 if(hot?.ready)hot.ready(d=>boot(d));else boot(hot?.data);
+}
+</script>
+<script>
+{
+const WA_NUMBER=''; // contoh: '6281234567890'
+const SHOP=285781950;
+const OFF=0.85;
+const CATS=[
+ ['all','Semua'],['bag','Bag charm'],['clk','Clicker custom'],['fid','Clicker lucu'],
+ ['isl','Islami'],['dek','Dekor rumah'],['mej','Meja & kerja'],['rc','RC & hobi']];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const img=(c,tn)=>'https://down-id.img.susercontent.com/file/'+(/^(id|sg|my|th|ph|vn|br)-/.test(c)?c:'id-11134207-'+c)+(tn?'_tn':'');
+const off=n=>Math.round(n*OFF/100)*100;
+let P=[],cat='all',sel={};
+function catOf(n){n=n.toLowerCase();
+ if(/islami|kabah|ka.bah|zikir|dzikir|nabawi|aqsa|sedekah|sunnah|allah/.test(n))return'isl';
+ if(/\bkc0[12]\b|\bcr01\b|keyboard clicker|clicker satisfying|mechanical keyboard/.test(n))return'clk';
+ if(/fidget clicker|clicker keychain|clicket/.test(n))return'fid';
+ if(/bag charm|gantungan tas|letter beads|inisial|lip balm/.test(n))return'bag';
+ if(/\brc\b|1\/1[02]|diorama|wpl|land cruiser|defender/.test(n))return'rc';
+ if(/pensil|pen holder|flashdisk|sd card|battery|baterai|skadis|debu bor|monitor|charger|helm/.test(n))return'mej';
+ return'dek'}
+function prep(r){
+  const [id,n,cg,ims,tiers,models,pre,d]=r;
+  const ms=models.map(([x,p,q])=>({x:String(x),p:p*100,q:q?q*100:0}));
+  const eff=m=>m.q||m.p;
+  const min=ms.reduce((a,m)=>eff(m)<eff(a)?m:a,ms[0]);
+  const c=catOf(n);
+  return {id,n,cg,ims:ims.split(' ').filter(Boolean),tiers:tiers.filter(t=>t[0]||t[1][0]),ms,pre,d,c,
+    custom:c==='bag'||c==='clk'||/custom|custome|inisial/i.test(n),gen:c==='bag'&&/nama/i.test(n),
+    min,eff,short:shortName(n)}
+}
+function shortName(n){return n.replace(/^(yumalab\.id|yumalab|YUMALAB\.ID|YUMALAB|YumaLab)\s*/i,'').replace(/\s*[|\/].*$/,'').trim()}
+function card(p){
+  const e=p.eff(p.min),sp=p.min.q?`<s>${rp(p.min.p)}</s> ${rp(p.min.q)}`:rp(p.min.p);
+  const many=p.ms.length>1&&new Set(p.ms.map(p.eff)).size>1;
+  return `<a class="pc" href="#p-${p.id}"><div class="im"><img loading="lazy" src="${img(p.ims[0],1)}" alt="${esc(p.short)}"><div class="badges">${p.custom?'<span class="bd c">Bisa custom</span>':''}${p.pre?'<span class="bd po">PO</span>':''}</div></div>
+  <div class="b"><div class="nm">${esc(p.short)}</div><div class="price"><div class="sp">Shopee ${many?'mulai ':''}${sp}</div>
+  <div class="of"><b>${rp(off(e))}</b><small>beli langsung</small></div></div></div></a>`}
+function renderShelf(){
+  const counts={};P.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);counts.all=P.length;
+  $('cats').innerHTML=CATS.filter(([k])=>counts[k]).map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cat}">${l}<b>${counts[k]}</b></button>`).join('');
+  const order={bag:0,clk:1,fid:2,isl:3,dek:4,mej:5,rc:6};
+  const list=P.filter(p=>cat==='all'||p.c===cat).sort((a,b)=>(order[a.c]-order[b.c])||(b.custom-a.custom));
+  $('grid').innerHTML=list.map(card).join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;renderShelf()});
+function model(p){const key=p.tiers.map((t,i)=>sel[i]??0).join('.');return p.ms.find(m=>m.x===key)||p.ms.find(m=>m.x===String(sel[0]??0))||p.min}
+function renderDetail(id){
+  const p=P.find(x=>String(x.id)===String(id));if(!p){location.hash='';return}
+  const m=model(p),e=p.eff(m),o=off(e);
+  const gal=[...p.ims];p.tiers.forEach(t=>(t[2]||[]).forEach(c=>{if(c&&!gal.includes(c))gal.push(c)}));
+  const vname=p.tiers.map((t,i)=>t[1][sel[i]??0]).filter(Boolean).join(', ');
+  const shopee=`https://shopee.co.id/product/${SHOP}/${p.id}`;
+  const msg=`Halo Yumalab, saya mau beli langsung:\n${p.short}${vname?'\nVarian: '+vname:''}\nHarga: ${rp(o)}\n(dari website)`;
+  const wa=WA_NUMBER?`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`:'';
+  $('detail').innerHTML=`<a class="back" href="#">← Etalase</a>
+  <div class="dwrap"><div><div class="gal" id="gal">${gal.map((c,i)=>`<img src="${img(c)}" alt="${esc(p.short)} foto ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div>
+  <div class="dots" id="dots">${gal.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>
+  <div><div class="badges" style="display:flex;gap:6px">${p.custom?'<span class="bd c">Bisa custom</span>':'<span class="bd">Ready stock</span>'}${p.pre?`<span class="bd po">PO ${p.pre} hari</span>`:''}</div>
+  <h1>${esc(p.short)}</h1>
+  <div class="pbox"><div><span>Harga Shopee</span><b>${rp(e)}</b>${m.q?`<span><s>${rp(m.p)}</s></span>`:''}</div>
+  <div class="of"><span>Beli langsung</span><b>${rp(o)}</b></div>
+  <div class="save">Hemat ${rp(e-o)} kalau beli langsung</div></div>
+  ${p.tiers.map((t,i)=>`<div class="vt">${esc(t[0]||'Pilihan')}</div><div class="opts">${t[1].map((o,j)=>{const im=(t[2]||[])[j];return `<button data-t="${i}" data-o="${j}" class="${im?'':'noimg'}" aria-pressed="${(sel[i]??0)===j}">${im?`<img src="${img(im,1)}" alt="">`:''}${esc(o)}</button>`}).join('')}</div>`).join('')}
+  <div class="acts">
+   ${p.gen?'<a class="btn" href="#bag-charm">Desain custom sendiri</a>':''}
+   ${wa?`<a class="btn ${p.gen?'dark':''}" href="${wa}" target="_blank" rel="noopener">Beli langsung · ${rp(o)}</a>`:`<span class="btn ghost" style="cursor:default">Beli langsung ${rp(o)} · nomor WA segera</span>`}
+   <a class="btn ghost" href="${shopee}" target="_blank" rel="noopener">Beli di Shopee · ${rp(e)}</a>
+  </div>
+  <div class="vt">Deskripsi singkat</div><div class="desc">${esc(p.d)}… <a href="${shopee}" target="_blank" rel="noopener" style="color:var(--acc);font-weight:800">Baca lengkap di Shopee</a></div>
+  </div></div>`;
+  const g=$('gal');g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+}
+$('detail').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)return;sel[+b.dataset.t]=+b.dataset.o;
+  const id=location.hash.slice(3);const y=scrollY;renderDetail(id);scrollTo(0,y);
+  const p=P.find(x=>String(x.id)===id);const im=(p.tiers[+b.dataset.t][2]||[])[+b.dataset.o];
+  if(im){const g=$('gal');const idx=[...g.children].findIndex(x=>x.src===img(im));if(idx>=0)g.scrollTo({left:idx*g.clientWidth})}});
+function sroute(){const h=location.hash;const st=$('store');
+  if(h.startsWith('#p-')){sel={};st.classList.add('dt');renderDetail(h.slice(3));scrollTo(0,0)}
+  else{const was=st.classList.contains('dt');st.classList.remove('dt');if(was)$('shelf').scrollIntoView()}}
+addEventListener('hashchange',sroute);
+fetch('products.json').then(r=>r.json()).then(d=>{P=d.map(prep);renderShelf();sroute()}).catch(()=>{$('grid').innerHTML='<p class="sub">Etalase belum bisa dimuat.</p>'});
 }
 </script>
 </body>
