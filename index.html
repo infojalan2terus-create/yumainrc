@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yumain RC link beli</title>
+<title>Yumain RC – mainan RC &amp; hobi pilihan</title>
+<meta property="og:title" content="Yumain RC – mainan RC & hobi pilihan">
+<meta property="og:description" content="Mobil RC dari video @yumainrc, sparepart, kado anak, pesawat, drone, kapal dan diecast. Ketik nomor dari caption, langsung ketemu.">
+<meta property="og:image" content="https://yumainrc.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yumainrc.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b2616">
 <meta name="description" content="Katalog mainan RC, hobi dan kado anak pilihan @yumainrc: mobil RC dari video kami, yang paling laris bulan ini, pesawat, drone, kapal, sparepart, mainan anak dan diecast.">
 <meta name="claude:search" content="Halaman link di bio akun RC @yumainrc yang jadi etalase mainan dan hobi: mobil RC dari video bernomor, RC terlaris bulan ini, kado anak, offroad, alat berat, pesawat dan drone, kapal, sparepart, mainan anak dan diecast, semua dengan tombol ke toko online. Gaya poster jalan tanah cokelat, kuning dan oranye dengan baris kartu yang bisa digeser.">
 <script>
@@ -33,8 +41,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* bar atas */
 .bar{position:sticky;top:0;z-index:15;background:var(--dirt);color:#fff6ea;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .bar .wrap{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
-.logo{flex:none;font:italic 900 17px/1 Archivo,sans-serif;text-decoration:none;color:var(--sun)}
-.bar form{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.logo{flex:none;font:italic 900 18px/1 Archivo,sans-serif;text-decoration:none;color:var(--sun);white-space:nowrap}
 .bar input{height:44px;border-radius:12px;border:2px solid var(--sun);background:#fffaf2;color:#2a1b10;font:700 16px Archivo,sans-serif;padding:0 12px;width:100%}
 .bar input::placeholder{color:#9b8570}
 .bar button{height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--sun);color:#2a1b10;font:900 15px Archivo,sans-serif;cursor:pointer}
@@ -44,29 +51,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .nav a.on{background:var(--sun);color:#2a1b10}
 
 /* hero */
-.hero{position:relative;color:#fff6ea;background:radial-gradient(120% 80% at 85% 0%,#7a4d27 0%,var(--dirt) 55%,#24160b 100%);padding:22px 0 30px;overflow:hidden}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(0,0,0,.28) 14px 24px);mask:linear-gradient(transparent,#000);opacity:.7}
-.hero .wrap{position:relative;z-index:1;display:grid;gap:18px}
-@media (min-width:760px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}}
-.kick{display:inline-block;background:var(--sun);color:#2a1b10;font:900 13px Archivo,sans-serif;padding:4px 10px;border-radius:8px;transform:rotate(-2deg)}
-.hero h1{font:italic 900 clamp(32px,8.6vw,54px)/1.02 Archivo,sans-serif;margin:12px 0 0}
+.hero{position:relative;color:#fff6ea;background:radial-gradient(120% 90% at 85% 0%,#7a4d27 0%,var(--dirt) 60%,#24160b 100%);padding:16px 0 18px}
+.hero h1{font:italic 900 clamp(28px,7.6vw,44px)/1.04 Archivo,sans-serif;margin:0}
 .hero h1 em{color:var(--sun)}
-.hero p{margin:12px 0 0;color:#ecdcc6;font-size:17px;max-width:38ch}
-.proof{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
-.proof li{background:rgba(255,246,234,.12);border:1px solid rgba(255,246,234,.22);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700}
-.mosaic{position:relative;height:clamp(200px,56vw,320px)}
-.mosaic img{position:absolute;border-radius:16px;border:4px solid #fff6ea;box-shadow:0 10px 24px rgba(0,0,0,.45);object-fit:cover;background:#fff}
-.mosaic img:nth-child(1){width:54%;height:88%;left:0;top:6%;transform:rotate(-3deg)}
-.mosaic img:nth-child(2){width:38%;height:50%;right:4%;top:0;transform:rotate(4deg)}
-.mosaic img:nth-child(3){width:34%;height:44%;right:0;bottom:2%;transform:rotate(-4deg)}
-.mosaic img:nth-child(4){width:28%;height:34%;left:44%;bottom:-2%;transform:rotate(6deg)}
-
-/* ubin kategori */
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;border-radius:16px;text-decoration:none;text-align:center;font-weight:900;font-size:14px;line-height:1.15;padding:8px;background:var(--card);border:1px solid var(--line)}
-.tiles a b{font-size:28px;line-height:1}
-.tiles a.hot{background:var(--shop);color:#fff;border-color:transparent}
-.tiles a.sun{background:var(--sun);color:#2a1b10;border-color:transparent}
+.big{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0 0;max-width:560px}
+.big input{height:58px;border-radius:14px;border:3px solid var(--sun);background:#fffaf2;color:#2a1b10;font:900 22px Archivo,sans-serif;padding:0 14px;width:100%}
+.big input::placeholder{color:#9b8570;font-weight:700;font-size:18px}
+.big button{height:58px;padding:0 20px;border-radius:14px;border:0;background:var(--sun);color:#2a1b10;font:900 18px Archivo,sans-serif;cursor:pointer;box-shadow:0 4px 0 #b88a12}
+.hint{margin:10px 0 0;color:#ecdcc6;font-size:15px}
+.mini{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;max-width:420px;margin-left:auto}
+.bar .mini input{height:40px;font-size:15px}
+.bar.top .mini{visibility:hidden}
+.bar .mini button{height:40px;padding:0 12px;font-size:16px}
 
 .sec{padding:30px 0 4px}
 .head{display:flex;align-items:end;justify-content:space-between;gap:10px}
@@ -93,9 +89,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .end a span{font:700 14px Archivo,sans-serif;font-style:normal;color:#ffe2d9}
 
 /* dari video */
-.vid{background:var(--dirt);color:#fff6ea;padding:30px 0 22px;margin-top:30px}
+.vid{background:#2b1c10;color:#fff6ea;padding:18px 0 22px}
 .vid .sub{color:#d9c4aa}
-.vid .card{background:#2b1c10;border-color:#4a3220;color:#fff6ea}
+.vid .card{background:#3a2616;border-color:#4a3220;color:#fff6ea}
 .vid .ct p{color:#cbb59b}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .grid .card.hit{outline:4px solid var(--sun);outline-offset:2px}
@@ -141,24 +137,24 @@ footer p{margin:0 0 8px}
 </head>
 <body>
 
-<div class="bar">
+<div class="bar top" id="bar">
  <div class="wrap">
-  <a class="logo" href="#top">YUMAIN<br>RC</a>
-  <form id="sf" role="search">
-   <input id="q" type="search" inputmode="search" placeholder="Nomor video atau barang: 8, drone, ban…" autocomplete="off" aria-label="Cari nomor video atau nama barang">
-   <button type="submit">Cari</button>
+  <a class="logo" href="#top">YUMAIN RC</a>
+  <form id="sf2" role="search" class="mini">
+   <input id="q2" type="search" inputmode="search" placeholder="Cari: 8, drone, ban…" autocomplete="off" aria-label="Cari nomor video atau nama barang">
+   <button type="submit" aria-label="Cari">🔍</button>
   </form>
  </div>
  <nav class="nav" id="nav" aria-label="Kategori">
   <a href="#video">🎥 Dari video</a>
-  <a href="#terlaris">🔥 Terlaris</a>
-  <a href="#anak">🎁 Kado anak</a>
-  <a href="#murah">💸 Ramah kantong</a>
+  <a href="#part">🔧 Sparepart</a>
   <a href="#crawler">⛰️ Offroad</a>
+  <a href="#anak">🎁 Kado anak</a>
+  <a href="#terlaris">🔥 Terlaris</a>
   <a href="#truk">🚜 Alat berat</a>
   <a href="#terbang">✈️ Pesawat &amp; drone</a>
   <a href="#kapal">🚤 Kapal</a>
-  <a href="#part">🔧 Sparepart</a>
+  <a href="#murah">💸 Ramah kantong</a>
   <a href="#mainan">🧸 Mainan anak</a>
   <a href="#diecast">🚗 Diecast</a>
  </nav>
@@ -166,41 +162,14 @@ footer p{margin:0 0 8px}
 
 <header class="hero" id="top">
  <div class="wrap">
-  <div>
-   <span class="kick">Katalog mainan &amp; hobi @yumainrc</span>
-   <h1>Mainan yang bikin bapak &amp; anak <em>lupa waktu.</em> Semua di satu halaman.</h1>
-   <p>RC dari video kami, plus yang lagi paling laris bulan ini. Kami cuma pajang yang ulasannya bagus. Kamu tinggal pilih, tap, beres.</p>
-   <ul class="proof">
-    <li>⭐ Ulasan 4,7 ke atas</li>
-    <li>🔥 103 barang pilihan</li>
-    <li>🗓️ Diperbarui 18 Des 2026</li>
-   </ul>
-  </div>
-  <div class="mosaic" aria-hidden="true">
-   <img src="p1.jpg" alt="">
-   <img src="https://down-id.img.susercontent.com/file/id-11134207-822wn-mp3fray89ki337_tn" alt="">
-   <img src="p16.jpg" alt="">
-   <img src="https://down-id.img.susercontent.com/file/sg-11134253-82592-mvponyk4w2dd93_tn" alt="">
-  </div>
+  <h1>Mobil RC di video tadi? <em>Ketik nomornya.</em></h1>
+  <form id="sf" role="search" class="big">
+   <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Contoh: 12" autocomplete="off" aria-label="Nomor dari caption video atau nama barang">
+   <button type="submit">Cari</button>
+  </form>
+  <p class="hint">Atau langsung pilih di bawah 👇 Semua sudah kami coba sendiri di tanah, batu dan genangan.</p>
  </div>
 </header>
-
-<section class="sec">
- <div class="wrap">
-  <ul class="tiles">
-   <li><a class="hot" href="#terlaris"><b>🔥</b>Terlaris bulan ini</a></li>
-   <li><a class="sun" href="#anak"><b>🎁</b>Kado anak</a></li>
-   <li><a href="#video"><b>🎥</b>Dari video kami</a></li>
-   <li><a href="#murah"><b>💸</b>Ramah di kantong</a></li>
-   <li><a href="#terbang"><b>✈️</b>Pesawat &amp; drone</a></li>
-   <li><a href="#kapal"><b>🚤</b>Kapal RC</a></li>
-   <li><a href="#truk"><b>🚜</b>Alat berat</a></li>
-   <li><a href="#part"><b>🔧</b>Sparepart</a></li>
-   <li><a href="#mainan"><b>🧸</b>Mainan anak</a></li>
-   <li><a href="#diecast"><b>🚗</b>Diecast</a></li>
-  </ul>
- </div>
-</section>
 
 <section class="sec" id="hasil" hidden>
  <div class="wrap">
@@ -216,7 +185,7 @@ footer p{margin:0 0 8px}
 <section class="vid" id="video">
  <div class="wrap">
   <h2>🎥 Jagoan dari video kami</h2>
-  <p class="sub">Nomornya sama dengan di caption. Yang ini sudah kami siksa sendiri di tanah, batu dan genangan.</p>
+  <p class="sub">Nomornya sama dengan di caption. Tap kartunya untuk lihat detail.</p>
   <ul class="grid" id="vlist"></ul>
   <button type="button" class="more-v" id="vmore">Tampilkan semua 22 jagoan ↓</button>
  </div>
@@ -260,7 +229,7 @@ footer p{margin:0 0 8px}
 <footer>
  <div class="wrap">
   <p>Tombol di halaman ini adalah link affiliate. Kalau kamu belanja lewat link ini, kami dapat komisi kecil tanpa biaya tambahan untukmu. Terima kasih sudah dukung video-video kami.</p>
-  <p>Angka terjual dan ulasan dicatat 18 Des 2026 dan bisa berubah. Halaman ini memakai cookie dan Meta Pixel, serta Cloudflare Web Analytics (tanpa cookie), untuk mengukur kunjungan dan menampilkan iklan yang relevan di Facebook &amp; Instagram.</p>
+  <p>Angka terjual dan ulasan dicatat 18 Des 2026 dan bisa berubah. Halaman ini memakai cookie dan Meta Pixel untuk mengukur kunjungan dan menampilkan iklan yang relevan di Facebook &amp; Instagram.</p>
  </div>
 </footer>
 
@@ -277,7 +246,7 @@ footer p{margin:0 0 8px}
 const V=[[1,"Toyota Land Cruiser LC79 (MN82)","Yang paling sering kamu lihat angkut batu. Penasaran sekuat apa aslinya?","crawler","https://s.shopee.co.id/AAJaug3y4Z",1,"Bintang 150+ video",0],[2,"Land Cruiser Derek (MN82T)","Mobil teman mogok di trail? Ini yang turun tangan dan narik beneran.","crawler","https://s.shopee.co.id/9fNKJl5s5U",1,"Bisa narik",0],[3,"FMS Chevrolet K10 1:18","Pintu, lampu, bak... detailnya kayak mobil asli, tapi muat di telapak tangan.","crawler","https://s.shopee.co.id/9pgkW45EkX",1,"Detail gila",0],[4,"FMS Toyota Hilux 1:18","Kecil-kecil cabe rawit. Coba zoom foto close-up-nya.","crawler","https://s.shopee.co.id/9KkTv978lS",1,"Lincah",0],[5,"FMS Chevrolet K5 Blazer 1:10","Skala 1:10, ukurannya bikin tetangga noleh waktu lewat.","crawler","https://s.shopee.co.id/9V3u7S6VQV",1,"Paling gagah",0],[6,"FMS Chevrolet K5 Blazer 1:24","Main RC di meja kerja pas jam istirahat? Ini jawabannya.","crawler","https://s.shopee.co.id/6fjikGlTph",1,"Muat di meja",0],[7,"FMS Toyota Land Cruiser FJ40","Land Cruiser legend versi mini. Yang ngerti pasti senyum.","crawler","https://s.shopee.co.id/7AfzLBjZoo",1,"Klasik",0],[8,"Jeep Cherokee 1:12 (MN78)","Bukan cuma kami yang suka. Lihat sendiri ulasan pembelinya.","crawler","https://s.shopee.co.id/70MZ8skD9n",1,"1.000+ terjual",1],[9,"Jeep Rubicon 1:12 (MN128)","Bebatuan kayak di video dilibas tanpa ragu.","crawler","https://s.shopee.co.id/7VIpjniJ8u",1,"Raja nanjak",1],[10,"Range Rover Classic (MN168)","Gaya 1971, bisa bawa kayu di atap. Klasik tapi pekerja.","crawler","https://s.shopee.co.id/7KzPXUiwTt",1,"Bisa angkut",0],[11,"Land Rover Defender 1:18 (MN111)","Defender mungil yang bikin ketagihan dari tarikan pertama.","crawler","https://s.shopee.co.id/6VQIXyuRPm",1,"Pas buat mulai",1],[12,"Defender D90 1:12 (MN99S)","Paling laris di tokonya. Pasti ada alasannya.","crawler","https://s.shopee.co.id/6L6sLfv4kl",1,"2.000+ terjual",1],[13,"Land Rover 1:10 (HB ZP1005)","Ukuran besar, lumpur dan tanah bukan masalah.","crawler","https://s.shopee.co.id/5VXlM8yFRc",1,"Skala besar",0],[14,"Mercedes G500 (MN86S)","G-Class buat yang suka tampil beda di trail.","crawler","https://s.shopee.co.id/5LEL9pysmb",1,"Gaya",0],[15,"Unimog 6x6 (MN333)","Enam roda. Makin berat muatannya, makin seru ditonton.","truk","https://s.shopee.co.id/5qAbkkwyli",1,"6 roda",1],[16,"Scania 770S Trailer (Huina 1502)","Truk trailer berlampu yang bisa ngangkut RC lain. Lihat detail kabinnya.","truk","https://s.shopee.co.id/20xtBjak30",1,"Lampu nyala",0],[17,"Dump Truck Huina 1536 Pro","Baknya naik turun kayak truk di proyek beneran.","truk","https://s.shopee.co.id/2BHJO2a6i3",1,"Bodi besi",0],[18,"Excavator Huina 1593","Bisa gali tanah beneran. Anak pasti rebutan remote.","truk","https://s.shopee.co.id/1gL2n7c0iy",1,"Gali beneran",1],[19,"Forklift RC Mini","Angkat barang kecil di meja, seru dimainin bareng anak.","truk","https://s.shopee.co.id/1qeSzQbNO1",1,"Main bareng anak",1],[20,"WPL C24 Toyota Hilux 1:16","Crawler pertama yang nggak bikin dompet kaget.","crawler","https://s.shopee.co.id/1LiCOVdHOw",0,"Buat pemula",1],[21,"Set Alat Berat Mini 1:64","Satu set truk dan alat berat mini. Cocok buat kado.","truk","https://s.shopee.co.id/2gDZyy8ZQY",0,"Paling ramah",1],[22,"Baterai Cadangan 7.4V","Untuk MN82, MN78, MN99. Satu cadangan, main dua kali lebih lama.","aksesori","https://s.shopee.co.id/2qX0BH7w5b",0,"Wajib punya",1]];
 // Barang pilihan: [kat, nama, terjualBulanIni, terjualTotal, rating, ulasan, gambar, link]
 const S=[["terlaris","Mobil RC Drift Sport, pintunya bisa dibuka",2000,10000,4.86,3074,"sg-11134201-8261i-mjp8bhl8ghdwb0","https://s.shopee.co.id/3VmhFP45eg"],["terlaris","Mobil RC Robot Transformasi 360°",629,5000,4.84,1869,"id-11134207-7rasi-m27t7o64adsy57","https://s.shopee.co.id/3LTH364izf"],["terlaris","RC Drift Express Speed buka tutup pintu",545,668,4.82,196,"sg-11134201-8259h-muj17rv14d1c32","https://s.shopee.co.id/2BHJez4AGH"],["terlaris","Speed Drift RC, 4 pilihan warna",505,6000,4.81,1974,"sg-11134253-825ar-mvortgwp0s8y48","https://s.shopee.co.id/2LajrI3WvK"],["terlaris","RC Bugatti Veyron 1:18",465,20000,4.77,7432,"id-11134207-7r98r-luofy1k3ghq4a3","https://s.shopee.co.id/2VuA3b2taN"],["terlaris","RC Express Drift 4CH buka pintu",448,2000,4.87,756,"sg-11134201-822ym-mo6ij936mi9t27","https://s.shopee.co.id/1LiCfS7KxA"],["terlaris","RC Off-road Climbing",424,10000,4.77,8195,"id-11134207-82251-mghiovmavuvj67","https://s.shopee.co.id/1W1crl6hcD"],["terlaris","RC Monster Cross Country",360,8000,4.74,2499,"id-11134207-82252-mi0iwjt7p3baf4","https://s.shopee.co.id/4VfERHV69L"],["terlaris","RC Crawler berasap (spray)",334,50000,4.83,25586,"id-11134207-822wk-mmbdc8q9scnjaa","https://s.shopee.co.id/4fyedaUSoO"],["terlaris","RC 1:18 kecepatan tinggi",332,6000,4.8,2518,"sg-11134253-8259p-mvn1qz2tt91i60","https://s.shopee.co.id/4qI4ptTpTR"],["anak","Mobil remot sport anak",1000,2000,4.88,672,"sg-11134201-823p2-monps3f30g0f5e","https://s.shopee.co.id/50bV2CTC8U"],["anak","RC Cargo Truck 1:16",383,10000,4.85,8202,"sg-11134201-7rbnf-loi5njbgl0f4e0","https://s.shopee.co.id/5AuvEVSYnX"],["anak","RC Monster lampu LED",368,4000,4.71,920,"sg-11134253-8259i-mvq9k6wx3dhe25","https://s.shopee.co.id/7AfzcBpkDO"],["anak","Mobil remot sport 1:18 berlampu",295,1000,4.78,382,"sg-11134253-8259g-mvprfkvi407a09","https://s.shopee.co.id/70MZPsqNYN"],["anak","RC balap drift, usia 3+",263,10000,4.74,4611,"sg-11134201-7rdyo-m1bidjtxbknx82","https://s.shopee.co.id/8poDbFjOpk"],["anak","RC Express Drift anak laki-laki",242,10000,4.79,3642,"sg-11134201-7rcd6-m69928t3hm6vd9","https://s.shopee.co.id/8fUnOwk2Aj"],["anak","Mobil remot buka pintu",228,1000,4.76,319,"sg-11134253-825a2-mvyyvl446vb75b","https://s.shopee.co.id/9AR3zri89q"],["anak","RC pickup Suzuki Carry 1:16",206,778,4.85,293,"sg-11134201-82616-mlae5jtlds08a9","https://s.shopee.co.id/3qPXe4fCsJ"],["murah","RC sedan buka pintu 4CH",1000,10000,4.83,3641,"sg-11134201-8258v-mutaouaqwv7pfd","https://s.shopee.co.id/1LiCfToiwq"],["murah","RC Monster ban karet tahan banting",708,6000,4.72,1744,"id-11134207-82251-mi0iwjt7jh1i68","https://s.shopee.co.id/1W1crmo5bt"],["murah","RC Jeep 1:20 ber-SNI",691,8000,4.87,1365,"sg-11134253-825b9-mu3hk45ryjuy60","https://s.shopee.co.id/1gL345nSGw"],["murah","RC offroad baterai AA",308,504,4.87,165,"sg-11134253-825a9-mvq9msswow0158","https://s.shopee.co.id/1qeTGOmovz"],["murah","RC mini Jeep offroad",199,10000,4.75,5110,"sg-11134201-23020-d2xnv94ow3mvbf","https://s.shopee.co.id/907dnZyJIX"],["murah","RC Cross Country balap",190,746,4.79,157,"sg-11134253-8259r-mw746kqyiln44c","https://s.shopee.co.id/8poDbGywdW"],["murah","RC Lamborghini buka pintu",185,5000,4.78,1421,"id-11134207-7ra0h-mc8vz4uclf4p96","https://s.shopee.co.id/8fUnOxzZyV"],["murah","RC Express Speed Drift",184,1000,4.9,391,"sg-11134201-825zx-mjqo1ro07zlu28","https://s.shopee.co.id/8VBNCf0DJU"],["crawler","RC Spray Jet rock climbing LED",1000,10000,4.8,6440,"id-11134207-822wk-mpd44hoc8g743d","https://s.shopee.co.id/8Krx0M0qeT"],["crawler","RC Boost Monster, baterai cas",853,10000,4.76,4886,"id-11134207-81ztg-mek0tw26xbsx4a","https://s.shopee.co.id/6VQIoziC4r"],["crawler","RC offroad bisa keluar asap",664,20000,4.79,12734,"id-11134207-7rbk1-m9gylx6zruz637","https://s.shopee.co.id/60U2E4k65m"],["crawler","RC mini off-road",342,10000,4.73,4606,"id-11134201-23020-axw1mu0gexnva2","https://s.shopee.co.id/6AnSQNjSkp"],["crawler","RC mini Jeep offroad",277,3000,4.8,1232,"id-11134207-7qul4-lhirmvic4ws4d9","https://s.shopee.co.id/9fNKaoW8eW"],["crawler","RC offroad spray + lampu, body alloy",248,10000,4.84,9191,"sg-11134253-8259g-mvut8mzius5h76","https://s.shopee.co.id/9pgkn7VVJZ"],["crawler","RC offroad spray",212,10000,4.79,7785,"id-11134207-7ras9-m3eperzzpvisae","https://s.shopee.co.id/1qeTGQZ9ns"],["truk","RC excavator crawler konstruksi",1000,10000,4.8,5263,"id-11134207-7r98r-lqfccj99d7457c","https://s.shopee.co.id/1gL347Zn8r"],["truk","RC beko ekskavator konstruksi",885,30000,4.82,13768,"sg-11134253-8259t-mtjfeqo4l3b8ee","https://s.shopee.co.id/1W1croaQTq"],["truk","RC excavator 14 channel",625,50000,4.83,25817,"id-11134207-81ztp-muh7jxxz5o1uf0","https://s.shopee.co.id/1LiCfVb3op"],["truk","RC excavator body alloy",592,40000,4.85,18134,"id-11134207-81zto-mrmu8ck7e3gi84","https://s.shopee.co.id/2VuA3eWcS4"],["truk","RC excavator alloy 11CH",497,10000,4.87,5513,"id-11134207-7rbk3-m6hzphcc69nl26","https://s.shopee.co.id/5qAc1moS8D"],["truk","RC beko 6 channel putar 360°",443,2000,4.82,840,"sg-11134253-825b6-mvpcblkzflz47b","https://s.shopee.co.id/5LELQrqM98"],["truk","RC excavator YIGONG 11CH",413,769,4.89,289,"sg-11134253-825b9-mw6t8vwatvre22","https://s.shopee.co.id/5VXldApioB"],["truk","RC truk beko konstruksi",348,10000,4.77,5932,"sg-11134253-7reql-m8eh1pygk7mqa7","https://s.shopee.co.id/5AuvEYqzU8"],["terbang","Helikopter RC sensor cerdas",1000,20000,4.71,9282,"sg-11134253-8259i-mt9vdc8djabt78","https://s.shopee.co.id/50bV2Frcp7"],["terbang","Pesawat RC glider stunt LED",915,9000,4.71,4246,"id-11134207-7ra0h-md000nww457na0","https://s.shopee.co.id/6L6sciTinP"],["terbang","Pesawat glider RC anti hancur",801,2000,4.76,885,"sg-11134201-824j1-mpx5fucwkgemb3","https://s.shopee.co.id/40ixqQcbWy"],["terbang","Drone anak flip 360° anti jatuh",659,10000,4.75,6815,"id-11134207-822wn-mp3fray89ki337","https://s.shopee.co.id/4B2O2jbyC1"],["terbang","Helikopter RC sensor tangan",386,8000,4.78,3019,"id-11134207-7r98y-lme67m5xmdjz2d","https://s.shopee.co.id/4LLoF2bKr4"],["terbang","DJI Neo 2, drone kamera dari telapak tangan",253,3000,4.95,1627,"id-11134207-81ztk-muc1lr2wrlz7fc","https://s.shopee.co.id/4VfERLahW7"],["terbang","Drone kamera 4K anti tabrakan",213,10000,4.74,5375,"id-11134207-7r990-lxcbpiypa0pqaf","https://s.shopee.co.id/70MZPx8yTH"],["terbang","Drone stunt LED",207,4000,4.77,1874,"id-11134207-822wt-mo3i69yrec5gec","https://s.shopee.co.id/6AnSQQC9A8"],["kapal","RC speedboat tahan air",298,1000,4.81,504,"sg-11134253-82592-mvponyk4w2dd93","https://s.shopee.co.id/60U2E7CmV7"],["kapal","RC yacht 3in1 kencang",211,3000,4.8,1373,"sg-11134253-825az-mvqxyu6fad5468","https://s.shopee.co.id/6VQIp2AsUE"],["kapal","Perahu RC high speed",170,2000,4.74,905,"sg-11134201-7rdvj-lz8oczkh7gpm7d","https://s.shopee.co.id/6L6scjBVpD"],["kapal","Kapal RC speedboat 2.4G",130,965,4.72,334,"id-11134253-81ztn-mu374kcgqqdh3f","https://s.shopee.co.id/3VmhFX9nOv"],["kapal","Kapal RC ukuran besar",102,329,4.9,100,"sg-11134201-820mc-mnzgumxzmfpd88","https://s.shopee.co.id/3g67Rq9A3y"],["kapal","Speedboat RC dual motor",80,181,4.98,51,"sg-11134253-8258i-mw2gm75wrriiae","https://s.shopee.co.id/3qPXe98Wj1"],["part","Ban + pelek crawler 1:20 / 1:18",111,569,4.78,94,"sg-11134253-7reoj-m8gb5oechy8yec","https://s.shopee.co.id/40ixqS7tO4"],["part","Ban karet crawler 1:16",48,1000,4.79,207,"sg-11134253-824iz-mpqpxf7vi0wfe0","https://s.shopee.co.id/4B2O2l7G37"],["part","Ban karet offroad (HSP, Tamiya, Traxxas)",26,635,4.91,255,"sg-11134253-7rav1-ma8ystpklyfeb9","https://s.shopee.co.id/AAJbBnSLPO"],["part","Baterai 7.4V + charger",592,20000,4.7,11352,"id-11134207-7r98v-ly3ju899c2ck72","https://s.shopee.co.id/A00AzUSykN"],["part","Baterai 7.4V 3500mAh high drain",116,491,4.93,227,"sg-11134253-82589-mt83mdk6xurla8","https://s.shopee.co.id/9pgknBTc5M"],["part","Kabel charger USB mobil remot 3.7V",1000,20000,4.82,8239,"id-11134207-81ztd-mvl2x4nb2lfp70","https://s.shopee.co.id/9fNKasUFQL"],["part","Pemberat roda crawler 1:10",538,10000,4.96,1542,"sg-11134253-81zw7-mn7lvlbcljwk49","https://s.shopee.co.id/9V3uOZUslK"],["part","Bearing as gardan MN / WPL",259,7000,4.93,760,"sg-11134253-7rfey-m47uv6xx70ifeb","https://s.shopee.co.id/2LajrPd8Cz"],["part","Engsel body 1:10 / 1:12 MN WPL",236,4000,4.91,445,"sg-11134253-7reon-m84qe82z10d117","https://s.shopee.co.id/2BHJf6dlXy"],["part","Dinamo crawler + pinion",48,620,4.8,180,"sg-11134253-822xd-mi7rn23fm70m12","https://s.shopee.co.id/20xtSneOsx"],["part","Dinamo RS-280 high torque",57,214,4.99,80,"sg-11134253-825ae-mv79bta5nriced","https://s.shopee.co.id/8Krx0RGI2C"],["part","Lampu strobo LED RGB",153,530,4.75,209,"sg-11134253-823qd-mp26oik6wr9q58","https://s.shopee.co.id/8VBNCkFehF"],["mainan","Paket clay 120 pcs, 12 warna",20000,100000,4.93,28341,"id-11134207-8224r-mkkrnnm5hnur3c","https://s.shopee.co.id/30qQeeNCFU"],["mainan","Balok magnet susun kreatif",10000,20000,4.92,274,"sg-11134253-82593-mw540i2jhreufb","https://s.shopee.co.id/3B9qqxMYuX"],["mainan","Puzzle balok 3D",10000,100000,4.88,5811,"sg-11134253-7ra1r-mbn6ng1pdweu54","https://s.shopee.co.id/2gDaG2OSvS"],["mainan","Balok kubus kayu jati",10000,80000,4.95,237,"sg-11134253-825ao-mvfd9sveu0i1d9","https://s.shopee.co.id/2qX0SLNpaV"],["mainan","Nano block kartun DIY",9000,200000,4.85,26664,"id-11134207-7r98w-lq31j3y1x8pc4f","https://s.shopee.co.id/3g67RsKetg"],["mainan","Puzzle kayu ABC & angka",7000,200000,4.83,47262,"sg-11134253-822wu-mi8hbxxdyz9k8c","https://s.shopee.co.id/1gL34DEX1X"],["mainan","Clay 12 warna",6000,80000,4.93,5083,"sg-11134201-824h4-mdzhww36lhxc82","https://s.shopee.co.id/2BHJf8Cd0e"],["mainan","Puzzle kayu 9 keping, 1+ tahun",6000,100000,4.89,12103,"sg-11134253-7rdxh-mdqs7awkhmqd07","https://s.shopee.co.id/20xtSpDGLd"],["diecast","Diecast Fortuner, Rubicon, Land Cruiser",1000,20000,4.86,7565,"id-11134201-81zti-mw84hxsm1bt798","https://s.shopee.co.id/2VuA3kBMKk"],["diecast","Diecast mobil sport 1:43",742,1000,4.86,510,"id-11134207-81ztm-mqxuv05h4poh99","https://s.shopee.co.id/2LajrRBzfj"],["diecast","Diecast balap, 3 pintu bisa dibuka",658,2000,4.86,858,"sg-11134201-8262a-mkbrr4cyi5tv33","https://s.shopee.co.id/7pvgPYQb5W"],["diecast","Hot Wheels random",523,20000,4.93,1747,"sg-11134253-8257s-mt7yez6rdddwdb","https://s.shopee.co.id/7fcGDFREQV"],["diecast","Diecast VW Kodok",445,10000,4.89,5189,"id-11134207-7r98u-ln354qy21w5o7c","https://s.shopee.co.id/6q39DiUP7M"],["diecast","Diecast racing pullback",429,7000,4.86,2326,"sg-11134253-7rdwp-mcontytym22o61","https://s.shopee.co.id/6fjj1PV2SL"]];
-const CAT=[["terlaris","🔥 Lagi diserbu bulan ini","Diurutkan dari yang paling banyak dibeli 30 hari terakhir. Ribuan orang sudah checkout, pasti ada alasannya.","https://s.shopee.co.id/7AfzcKT8RS",1],["anak","🎁 Kado anak yang bikin teriak “YESS!”","Gampang dimainin, bikin anak lepas dari HP. Biasanya ayahnya ikut rebutan remote.","https://s.shopee.co.id/8poDbOsxmO",0],["murah","💸 Ramah di kantong, serunya maksimal","Mau coba main RC tanpa mikir panjang? Mulai dari sini. Dompet aman, anak senang.","https://s.shopee.co.id/8fUnP5tb7N",0],["crawler","⛰️ Offroad & crawler","Nanjak batu, nyebur genangan, sampai keluar asap. Halaman rumah langsung jadi trek.","https://s.shopee.co.id/9AR400rh6U",0],["truk","🚜 Alat berat & truk","Beko yang bisa gali beneran. Anak sibuk bikin proyek, kamu sibuk motret.","https://s.shopee.co.id/907dnhsKRT",0],["terbang","✈️ Pesawat, heli & drone","Dari heli sensor tangan sampai drone kamera. Langit komplek jadi milikmu.","https://s.shopee.co.id/9V3uOcqQQa",0],["kapal","🚤 Kapal & speedboat","Kolam, danau, atau ember besar di teras. Ngebut di air itu beda serunya.","https://s.shopee.co.id/7KzPoeW9XV",0],["part","🔧 Sparepart & upgrade","Ban lebih gigit, baterai lebih awet, dinamo lebih galak. RC lama serasa baru lagi.","https://s.shopee.co.id/7pvgPZUFWc",0],["mainan","🧸 Mainan anak paling laris","Ratusan ribu orang tua sudah pilih ini. Bikin anak anteng tanpa layar.","https://s.shopee.co.id/7fcGDGUsrb",0],["diecast","🚗 Diecast & Hot Wheels","Koleksi di rak, balapan di lantai. Hobi kecil yang susah berhenti.","https://s.shopee.co.id/6q39DjY3YS",0]];
+const CAT=[["part","🔧 Sparepart & upgrade","Buat yang RC-nya sudah ada: ban lebih gigit, baterai lebih awet, dinamo lebih galak. Cocok untuk MN, WPL dan crawler sejenis.","https://s.shopee.co.id/7pvgPZUFWc",0],["crawler","⛰️ Offroad & crawler","Nanjak batu, nyebur genangan, sampai keluar asap. Halaman rumah langsung jadi trek.","https://s.shopee.co.id/9AR400rh6U",0],["anak","🎁 Kado anak yang bikin teriak “YESS!”","Gampang dimainin, bikin anak lepas dari HP. Biasanya ayahnya ikut rebutan remote.","https://s.shopee.co.id/8poDbOsxmO",0],["terlaris","🔥 Lagi diserbu bulan ini","Diurutkan dari yang paling banyak dibeli 30 hari terakhir. Ribuan orang sudah checkout, pasti ada alasannya.","https://s.shopee.co.id/7AfzcKT8RS",1],["truk","🚜 Alat berat & truk","Beko yang bisa gali beneran. Anak sibuk bikin proyek, kamu sibuk motret.","https://s.shopee.co.id/907dnhsKRT",0],["terbang","✈️ Pesawat, heli & drone","Dari heli sensor tangan sampai drone kamera. Langit komplek jadi milikmu.","https://s.shopee.co.id/9V3uOcqQQa",0],["kapal","🚤 Kapal & speedboat","Kolam, danau, atau ember besar di teras. Ngebut di air itu beda serunya.","https://s.shopee.co.id/7KzPoeW9XV",0],["murah","💸 Ramah di kantong, serunya maksimal","Mau coba main RC tanpa mikir panjang? Mulai dari sini. Dompet aman, anak senang.","https://s.shopee.co.id/8fUnP5tb7N",0],["mainan","🧸 Mainan anak paling laris","Ratusan ribu orang tua sudah pilih ini. Bikin anak anteng tanpa layar.","https://s.shopee.co.id/7fcGDGUsrb",0],["diecast","🚗 Diecast & Hot Wheels","Koleksi di rak, balapan di lantai. Hobi kecil yang susah berhenti.","https://s.shopee.co.id/6q39DjY3YS",0]];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG=h=>'https://down-id.img.susercontent.com/file/'+h+'_tn';
 const k=n=>n>=1e6?Math.floor(n/1e5)/10+'jt':n>=1e3?Math.floor(n/1e3)+'rb':String(n);
@@ -300,15 +269,14 @@ let html='';
 CAT.forEach(([id,t,s,all,rank],ci)=>{
  const items=ALL.filter(x=>!x.v&&x.c===id);
  html+=`<section class="sec" id="${id}"><div class="wrap"><div class="head"><h2>${t}</h2>${all?`<a class="all" href="${all}" rel="noopener">Lihat semua →</a>`:''}</div><p class="sub">${s}</p><ul class="row">${items.map((x,i)=>`<li>${card(x,i,{rank})}</li>`).join('')}${all?`<li class="end"><a href="${all}" rel="noopener">Lihat lebih banyak<span>ratusan pilihan lain →</span></a></li>`:''}</ul></div></section>`;
- if(ci===0)html+='<!--VID-->';
  if(ci===2)html+='<!--QUIZ-->';
 });
-html=html.replace('<!--VID-->',document.getElementById('vid-tpl').innerHTML).replace('<!--QUIZ-->',document.getElementById('quiz-tpl').innerHTML);
+html=document.getElementById('vid-tpl').innerHTML+html;html=html.replace('<!--QUIZ-->',document.getElementById('quiz-tpl').innerHTML);
 rows.innerHTML=html;
 // dari video: 8 dulu, sisanya lewat tombol
 const VID=ALL.filter(x=>x.v),vlist=document.getElementById('vlist'),vmore=document.getElementById('vmore');
 let vall=false;
-function drawV(){vlist.innerHTML=(vall?VID:VID.slice(0,8)).map((x,i)=>`<li id="no-${x.no}">${card(x,i)}</li>`).join('');vmore.hidden=vall}
+function drawV(){vlist.innerHTML=(vall?VID:VID.slice(0,6)).map((x,i)=>`<li id="no-${x.no}">${card(x,i)}</li>`).join('');vmore.hidden=vall}
 drawV();vmore.onclick=()=>{vall=true;drawV()};
 
 // cari
@@ -324,7 +292,8 @@ function search(){
  fb('track','Search',{search_string:v});
 }
 document.getElementById('sf').addEventListener('submit',ev=>{ev.preventDefault();q.blur();search()});
-document.getElementById('hasil-x').onclick=()=>{hasil.hidden=true;q.value=''};
+const q2=document.getElementById('q2');document.getElementById('sf2').addEventListener('submit',ev=>{ev.preventDefault();q.value=q2.value;q2.blur();search()});
+document.getElementById('hasil-x').onclick=()=>{hasil.hidden=true;q.value='';q2.value=''};
 
 // kuis
 const M={'rumah-beban':1,'rumah-nanjak':12,'rumah-berat':17,'trail-beban':15,'trail-nanjak':9,'trail-berat':16,'meja-beban':6,'meja-nanjak':20,'meja-berat':21};
@@ -352,6 +321,8 @@ document.addEventListener('visibilitychange',()=>{
  shownFor=last;sheet.classList.add('on')});
 document.getElementById('sh-x').addEventListener('click',()=>sheet.classList.remove('on'));
 
+// kotak cari kecil muncul setelah kotak besar tergulir
+new IntersectionObserver(([en])=>document.getElementById('bar').classList.toggle('top',en.isIntersecting)).observe(document.getElementById('sf'));
 // nav aktif
 const navA=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){navA.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}}),{rootMargin:'-40% 0px -55% 0px'});
@@ -366,6 +337,5 @@ if(/Android/i.test(navigator.userAgent)){
 addEventListener('claude:export',ev=>ev.detail.setRows('#rows',ALL.map(x=>({'Kategori':x.c,'No':x.v?x.no:'','Barang':x.n,'Link':x.u}))));
 }
 </script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "61767cec4d2f4eceb45b362d8ed079be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
