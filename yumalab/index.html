@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yumalab custom</title>
+<meta name="claude:search" content="Toko custom Yumalab dengan katalog produk pre-order dan generator warna untuk gantungan kunci bag charm custom nama dari huruf 3D print, tali paracord, manik, dan beads berkode B1 sampai B26. Pembeli mengetik nama, memilih warna huruf, beads, manik, dan tali dalam satu layar HP, lalu melihat simulasi produk di atas alas potong gelap. Hasilnya berupa teks pesanan siap salin dan tombol ke halaman produk di Shopee. Mirip konfigurator produk atau color picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8fb,#171419);--card:light-dark(#ffffff,#221e25);--ink:light-dark(#241a22,#f6eef3);--mute:light-dark(#6f6170,#b9aab6);--line:light-dark(#efdfe8,#3a3240);--acc:#e8457a;--acc2:light-dark(#ffe1ec,#4a2233);--mat:#1d1f22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+body.gen{overflow:hidden}body.gen #store,body:not(.gen) #app{display:none}
+h1{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#store .card,#store .top a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto;padding:14px 16px}
+.logo{font:800 28px/1 "Baloo 2",sans-serif;color:var(--acc);text-decoration:none;flex:1}
+.top a.out{font-weight:800;font-size:14px;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 14px}
+.hero{background:var(--mat);color:#fff}
+.hero .in{max-width:1100px;margin:auto;padding:22px 16px 26px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding:44px 16px}}
+.hero h2{font:800 clamp(34px,7vw,52px)/1.02 "Baloo 2",sans-serif;margin:0}
+.hero p{color:#d8cfd5;margin:10px 0 16px;max-width:46ch}
+.try{display:flex;gap:8px;flex-wrap:wrap}
+.try .btn{flex:1 1 160px;min-height:50px}.try input{flex:1 1 180px;font:800 20px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:14px;border:2px solid #444;background:#2a2c30;color:#fff;min-height:50px}
+.hero canvas{width:100%;height:auto;display:block;border-radius:14px}
+.sec{max-width:1100px;margin:auto;padding:34px 16px 6px}
+.sec h3{font:800 30px/1.05 "Baloo 2",sans-serif;margin:0 0 4px}
+.sec>p{color:var(--mute);margin:0 0 16px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.card .pic{background:var(--mat);aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font:800 22px "Baloo 2",sans-serif}
+.card .pic img{width:94%;height:auto}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card b{font-size:18px}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+.tag.soon{background:var(--line);color:var(--mute)}
+.card .go{margin-top:auto;font-weight:800;color:var(--acc)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px "Baloo 2";margin-bottom:8px}
+.ready{background:var(--acc);color:#fff;margin-top:34px}
+.ready .in{max-width:1100px;margin:auto;padding:28px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.ready h3{font:800 28px/1.05 "Baloo 2",sans-serif;margin:0;flex:1 1 260px}
+.ready .in a{background:#fff;color:var(--acc);font-weight:800;text-decoration:none;border-radius:14px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center}
+footer{max-width:1100px;margin:auto;padding:20px 16px 30px;color:var(--mute);font-size:13px}
+</style>
+<div id="store">
+  <div class="top"><a class="logo" href="#">Yumalab</a><a class="out" href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Toko Shopee</a></div>
+  <div class="hero"><div class="in">
+    <div>
+      <h2>Gantungan nama, warnanya kamu yang pilih.</h2>
+      <p>Ketik nama, atur warna huruf, beads, dan tali. Lihat hasilnya dulu sebelum pesan.</p>
+      <div class="try"><input id="heroName" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Ketik nama"><a class="btn" href="#bag-charm">Desain sekarang</a></div>
+    </div>
+    <canvas id="heroCv" width="600" height="250" aria-label="Contoh bag charm"></canvas>
+  </div></div>
+  <div class="sec">
+    <h3>Produk custom</h3>
+    <p>Dibuat sesuai pesanan (pre-order). Pengerjaan maksimal 5 hari.</p>
+    <div class="cards">
+      <a class="card" href="#bag-charm"><div class="pic"><img id="cardImg" alt="Bag charm custom nama"></div><div class="b"><span class="tag">Bisa didesain</span><b>Bag charm nama paracord</b><span>Huruf 3D, 26 pilihan beads, tali dan ring bebas warna.</span><span class="go">Mulai desain →</span></div></a>
+      <div class="card"><div class="pic">Clicker nama</div><div class="b"><span class="tag soon">Segera hadir</span><b>Clicker keyboard nama</b><span>Gantungan clicker yang bunyi klik, dengan nama kamu.</span></div></div>
+      <div class="card"><div class="pic">Backcam nama</div><div class="b"><span class="tag soon">Segera hadir</span><b>Backcam custom nama</b><span>Hiasan nama untuk bagian belakang HP.</span></div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>Cara pesan</h3>
+    <p>Tiga langkah, bayar dan kirim tetap lewat Shopee.</p>
+    <div class="steps">
+      <div><b>Desain di sini</b><br>Pilih nama, warna, beads, tali, dan ring.</div>
+      <div><b>Salin teks pesanan</b><br>Generator membuatkan teks dan varian yang harus dipilih.</div>
+      <div><b>Checkout di Shopee</b><br>Pilih varian, tempel teks di catatan, lalu bayar.</div>
+    </div>
+  </div>
+  <div class="ready"><div class="in"><h3>Mau yang langsung kirim? Cek barang ready stock.</h3><a href="https://shopee.co.id/shop/285781950" target="_blank" rel="noopener">Lihat ready stock</a></div></div>
+  <footer>Yumalab · Bandung · Produk 3D print buatan sendiri</footer>
+</div>
+<style>
+#app{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px 6px}
+header h1{font-size:22px;font-weight:800;flex:1}
+.mini{min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:13px;cursor:pointer}
+#stage{flex:none;background:var(--mat);margin:0 10px;border-radius:16px;padding:6px;display:flex;justify-content:center;align-items:center;height:min(31vh,240px)}
+#cv{display:block;max-width:100%;max-height:100%;touch-action:manipulation;cursor:pointer}
+.note{font-size:11px;color:var(--mute);text-align:center;margin:3px 0 0}
+nav{display:flex;gap:4px;padding:6px 10px 0;flex:none}
+nav button{flex:1;min-height:40px;border:0;border-bottom:3px solid transparent;background:none;font-weight:800;font-size:14px;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+#panel{flex:1;overflow-y:auto;padding:10px 12px;border-top:1px solid var(--line)}
+.p{display:none}.p.on{display:block}
+#name{width:100%;font-size:20px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.lab{font-weight:800;font-size:13px;margin:8px 0 4px;color:var(--mute)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:38px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 10px 4px 4px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:13px;cursor:pointer}
+.chip i{width:26px;height:26px;border-radius:50%;border:2px solid #0002;flex:none}
+.chip.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+.thumbs button{flex:none;width:72px;border:2px solid var(--line);background:var(--mat);border-radius:12px;padding:4px;cursor:pointer;color:#ddd;font-size:11px;font-weight:700;scroll-snap-align:start}
+.thumbs button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));overflow:visible}.thumbs button{width:auto}.thumbs img,.thumbs .x{width:100%;height:40px;object-fit:contain;display:grid;place-items:center;font-size:20px}
+.var{display:flex;gap:16px;font-weight:700;font-size:13px}
+.var b{display:block;font-size:20px;font-family:"Baloo 2",sans-serif;color:var(--acc)}
+#txt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px/1.45 ui-monospace,Menlo,monospace;margin:8px 0;max-height:120px;overflow:auto}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{flex:1;min-height:44px;padding:8px 12px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+#pal{flex:none;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#pal .t{font-weight:800;font-size:13px;margin:0 4px 4px;display:flex;gap:6px}
+#pal .t em{font-style:normal;flex:1;color:var(--acc)}#pal .t span{color:var(--mute);font-weight:700;font-size:12px}
+#sw{display:flex;gap:6px;overflow-x:auto;padding:2px 4px 4px}
+#sw button{flex:none;width:52px;border:0;background:none;cursor:pointer;padding:0;font-size:10px;font-weight:700;color:var(--ink);line-height:1.15}
+#sw button i{display:block;width:38px;height:38px;margin:2px auto 3px;border-radius:50%;border:3px solid #0002}
+#sw button[aria-pressed=true] i{outline:3px solid var(--acc);outline-offset:2px}
+#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}
+dialog{border:0;border-radius:18px;padding:14px;max-width:min(94vw,520px);background:var(--card);color:var(--ink)}
+dialog img{width:100%;border-radius:10px;display:block}
+dialog::backdrop{background:#000a}
+</style>
+<div id="app">
+  <header><a class="mini" href="#" aria-label="Kembali ke toko" style="color:var(--ink);text-decoration:none;display:inline-flex;align-items:center">←</a><h1>Bag charm nama</h1><button class="mini" id="rndAll">Acak</button></header>
+  <div id="stage"><canvas id="cv" width="600" height="300" aria-label="Simulasi bag charm"></canvas></div>
+  <p class="note">Ketuk gambar untuk mewarnai · warna di layar bisa sedikit beda</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="huruf">Huruf</button><button role="tab" data-tab="charm">Beads</button><button role="tab" data-tab="tali">Tali</button><button role="tab" data-tab="pesan">Pesan</button>
+  </nav>
+  <div id="panel">
+    <div class="p" id="p-huruf">
+      <input id="name" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" value="SYIFA" aria-label="Nama, maksimal 10 huruf">
+      <div class="lab" id="nameinfo"></div>
+      <div class="seg" id="mode"><button data-m="one">Satu warna</button><button data-m="two">Two tone</button><button data-m="mix">Mix</button></div>
+      <div class="lab">Ketuk lalu pilih warna di bawah</div>
+      <div class="chips" id="letterTargets"></div>
+    </div>
+    <div class="p" id="p-charm">
+      <div class="seg" id="cslot"><button data-s="1">Beads 1</button><button data-s="2">Beads 2</button></div>
+      <div class="lab">Pilih kode beads (warna sudah tetap)</div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="lab" id="charmT" style="color:var(--ink)"></div>
+    </div>
+    <div class="p" id="p-tali">
+      <div class="lab" style="margin-top:0">Manik kecil</div>
+      <div class="chips" id="beadT"></div>
+      <div class="lab">Tali paracord & ring (warna bisa beda)</div>
+      <div class="row"><span class="chips" id="taliT"></span><button class="mini" id="rndBead" style="margin-left:auto">Acak manik</button></div>
+    </div>
+    <div class="p" id="p-pesan">
+      <div class="var"><span>Pilih varian Shopee<b id="vWarna"></b></span><span>Jumlah huruf<b id="vJml"></b></span></div>
+      <pre id="txt"></pre>
+      <div class="row">
+        <button class="btn" id="copy">Salin teks</button>
+        <a class="btn" id="shopee" href="https://shopee.co.id/product/285781950/46268716758" target="_blank" rel="noopener">Order di Shopee</a>
+        <button class="btn ghost" id="save">Gambar</button>
+      </div>
+      <div class="lab">Tempel teks di catatan pesanan. Pre-order, maks. 5 hari pengerjaan.</div>
+    </div>
+  </div>
+  <div id="pal"><div class="t">Mewarnai: <em id="palFor"></em><span id="palNote"></span></div><div id="sw"></div></div>
+</div>
+<div id="toast"></div>
+<dialog id="dlg"><img id="dimg" alt="Gambar bag charm"><p class="lab">Tekan lama gambar untuk menyimpan, lalu bagikan ke teman atau story.</p><div class="row"><button class="btn ghost" id="dl" hidden>Unduh</button><button class="btn" id="dclose">Tutup</button></div></dialog>
+
+<script>
+{
+const PAL=[
+ {id:'krem',n:'Krem',c:'#EEE4CC',f:'Bone White Elegoo'},
+ {id:'putih',n:'Putih',c:'#F7F7F3',f:'White Sunlu'},
+ {id:'kuning',n:'Kuning',c:'#F7CF1E',f:'Yellow Elegoo'},
+ {id:'oranye',n:'Oranye',c:'#F2741F',f:'Orange Sunlu'},
+ {id:'merah',n:'Merah',c:'#D3262D',f:'Red Elegoo/Sunlu'},
+ {id:'pink',n:'Pink',c:'#F2779F',f:'Pink (perkiraan)'},
+ {id:'terra',n:'Terracotta',c:'#C66B56',f:'Terracotta (perkiraan)'},
+ {id:'ungu',n:'Ungu',c:'#8C63D6',f:'Purple Elegoo'},
+ {id:'sky',n:'Sky blue',c:'#86CFEA',f:'Sky Blue Elegoo'},
+ {id:'biru',n:'Biru',c:'#1E47C8',f:'Blue Elegoo'},
+ {id:'tosca',n:'Hijau tosca',c:'#2DB39A',f:'Sea Green Elegoo'},
+ {id:'zaitun',n:'Hijau zaitun',c:'#7B8B3B',f:'Olive Green Sunlu'},
+ {id:'hitam',n:'Hitam',c:'#222222',f:'Black Elegoo/Sunlu'}];
+const TALI=[
+ {id:'t-pink',n:'Pink',c:'#F4B5CE'},{id:'t-ungu',n:'Ungu muda',c:'#B8A6E2'},{id:'t-biru',n:'Biru muda',c:'#A9D3EF'},
+ {id:'t-merah',n:'Merah',c:'#D0242B'},{id:'t-hijau',n:'Hijau',c:'#8CB43B'},{id:'t-coklat',n:'Cokelat',c:'#8A6232'},{id:'t-kuning',n:'Kuning',c:'#F1DF6B'}];
+const RING=TALI.map(t=>({...t,id:'r'+t.id.slice(1)}));
+const SHOPEE={pink:'Pink',ungu:'Ungu',merah:'Merah',tosca:'Hijau',zaitun:'Hijau',sky:'Sky blue',biru:'Biru',terra:'Terracotta'};
+const BITN=['Bintang biru','Bunga hijau','Awan','Sakura hijau','Sakura pink','Bunga pink bulat','Bunga biru','Bunga putih bulat','Hati','Bintang pink','Bunga kuning','Bunga biru kuning','Bunga krem','Bunga hijau bulat','Ambulans hijau','Headphone','Bola sepak','Bola basket','Stik game biru','Stik game krem','Pesawat','Kopi','Mobil damkar','Gameboy','Ambulans merah','Mobil'];
+const CHARMS=[{id:'',n:'Tanpa'}].concat(BITN.map((n,i)=>({id:'B'+(i+1),n})));
+const BEADS=['kuning','oranye','merah','pink','sky','krem','tosca'];
+const P=id=>PAL.find(p=>p.id===id)||TALI.find(p=>p.id===id)||RING.find(p=>p.id===id);
+
+let S={name:'SYIFA',mode:'one',one:'ungu',two:['pink','sky'],mix:{},base:'krem',
+ c1:{id:'B1'},c2:{id:'B6'},
+ beads:['sky','sky','kuning','oranye','kuning'],tali:'t-pink',ring:'r-pink',target:'one',tab:'huruf',slot:1};
+
+const $=i=>document.getElementById(i);
+const cv=$('cv'),cx=cv.getContext('2d');
+let A=null,BT=null,IM={},hits=[];
+
+const letters=()=>S.name.replace(/[^A-Z]/g,'').slice(0,10).split('');
+function topColor(i){if(S.mode==='one')return S.one;if(S.mode==='two')return S.two[i%2];return S.mix[i]||S.one}
+const tintCache=new Map();
+function tint(img,hex){
+  let m=tintCache.get(img);if(!m){m=new Map();tintCache.set(img,m)}
+  if(m.has(hex))return m.get(hex);
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const g=c.getContext('2d');g.drawImage(img,0,0);
+  g.globalCompositeOperation='multiply';g.fillStyle=hex;g.fillRect(0,0,c.width,c.height);
+  g.globalCompositeOperation='destination-in';g.drawImage(img,0,0);
+  m.set(hex,c);return c;
+}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
+  const m=v=>Math.max(0,Math.min(255,Math.round(f>0?v+(255-v)*f:v*(1+f))));
+  return `rgb(${m(r)},${m(g)},${m(b)})`}
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+
+// ---------- drawing, horizontal (7 px = 1 mm) ----------
+const MM=7;
+function cordPattern(hex){
+  const c=document.createElement('canvas');c.width=c.height=14;const g=c.getContext('2d');
+  g.fillStyle=hex;g.fillRect(0,0,14,14);
+  g.strokeStyle=shade(hex,-.22);g.lineWidth=2.2;
+  for(const o of[-14,0,14]){g.beginPath();g.moveTo(o,0);g.lineTo(o+14,14);g.stroke();g.globalAlpha=.45;g.beginPath();g.moveTo(o+14,0);g.lineTo(o,14);g.stroke();g.globalAlpha=1}
+  return cx.createPattern(c,'repeat');
+}
+function spline(pts){ // Catmull-Rom, ~2px steps
+  const o=[];const p=[pts[0],...pts,pts[pts.length-1]];
+  for(let i=1;i<p.length-2;i++){const [a,b,c,d]=[p[i-1],p[i],p[i+1],p[i+2]];
+    const L=Math.hypot(c[0]-b[0],c[1]-b[1]),n=Math.max(2,Math.ceil(L/2));
+    for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;
+      o.push([0,1].map(j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3)))}}
+  o.push(pts[pts.length-1]);return o}
+function cord(pts,hex){
+  const q=spline(pts);cx.lineCap='round';cx.lineJoin='round';
+  const line=(dx,dy)=>{cx.beginPath();cx.moveTo(q[0][0]+dx,q[0][1]+dy);for(const p of q)cx.lineTo(p[0]+dx,p[1]+dy)};
+  line(0,.5*MM);cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=4.6*MM;cx.stroke();
+  line(0,0);cx.strokeStyle=shade(hex,-.3);cx.lineWidth=4.2*MM;cx.stroke();
+  cx.strokeStyle=hex;cx.lineWidth=3.6*MM;cx.stroke();
+  // braid: herringbone stitches following the curve
+  const r=1.8*MM,step=1.25*MM;let acc=0;cx.lineWidth=.45*MM;cx.strokeStyle=shade(hex,-.26);
+  cx.beginPath();
+  for(let i=1;i<q.length;i++){const dx=q[i][0]-q[i-1][0],dy=q[i][1]-q[i-1][1],l=Math.hypot(dx,dy);acc+=l;
+    if(acc<step||l===0)continue;acc=0;const tx=dx/l,ty=dy/l,nx=-ty,ny=tx,[x,y]=q[i];
+    cx.moveTo(x+nx*r*.9-tx*.9*MM,y+ny*r*.9-ty*.9*MM);cx.lineTo(x,y);cx.lineTo(x-nx*r*.9-tx*.9*MM,y-ny*r*.9-ty*.9*MM)}
+  cx.stroke();
+  line(0,-1.1*MM);cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=.8*MM;cx.stroke();
+}
+function knot(x,y,w,h,hex){
+  const pat=cordPattern(hex),n=3,sw=w/n;
+  for(let i=0;i<n;i++){const xx=x+i*sw;
+    rr(cx,xx,y-h/2,sw+MM*.6,h,sw/2);cx.fillStyle=shade(hex,-.35);cx.fill();
+    rr(cx,xx+MM*.3,y-h/2+MM*.4,sw-MM*.2,h-MM*.8,sw/2);cx.fillStyle=pat;cx.fill();}
+}
+function bead(x,yc,id,tgt){
+  const c=P(id).c,s=6.4*MM,h=6.6*MM,y=yc-h/2;
+  rr(cx,x,y+1*MM,s,h,1.6*MM);cx.fillStyle=shade(c,-.32);cx.fill();
+  rr(cx,x,y,s,h,1.6*MM);cx.fillStyle=c;cx.fill();
+  const i=1.3*MM,X=x;cx.fillStyle=shade(c,.16);cx.beginPath();
+  cx.moveTo(X+i,y+.5*MM);cx.lineTo(X+s-i,y+.5*MM);cx.lineTo(X+s-.5*MM,y+i);cx.lineTo(X+s-.5*MM,y+h-i);cx.lineTo(X+s-i,y+h-.5*MM);cx.lineTo(X+i,y+h-.5*MM);cx.lineTo(X+.5*MM,y+h-i);cx.lineTo(X+.5*MM,y+i);cx.closePath();cx.fill();
+  hits.push({x,y,w:s,h:h+MM,t:tgt});return s;
+}
+function piece(e,baseHex,topHex,x,yc,tgtB,tgtT){
+  const y=yc-e.h*.46,b=IM[e.base],t=IM[e.top];
+  cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=2*MM;cx.shadowOffsetY=1.2*MM;
+  cx.drawImage(tint(b,baseHex),x,y);cx.restore();
+  cx.drawImage(tint(t,topHex),x,y);
+  hits.push({x,y,w:e.w,h:e.h,t:tgtT,tb:tgtB});return e.w;
+}
+function bit(id,x,yc,tgt){
+  const e=BT[id],im=IM[e.src],y=yc-e.h*.5;
+  cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=2*MM;cx.shadowOffsetY=1.2*MM;cx.drawImage(im,x,y);cx.restore();
+  hits.push({x,y,w:e.w,h:e.h,t:tgt});return e.w;
+}
+const GAP=-.8*MM;
+function draw(){
+  if(!A)return;
+  hits=[];
+  const L=letters(),tali=P(S.tali).c,R=10*MM,pad=4*MM;
+  const yN=pad+12*MM,yC=yN+24*MM,mid=(yN+yC)/2,H=yC+14*MM;
+  const rx=pad+R+2*MM,kx=rx+R-1*MM,kw=13*MM,kEnd=kx+kw;
+  const xN0=kEnd+15*MM;let wN=6.4*MM+.6*MM;for(const ch of L)wN+=A.letters[ch].w+GAP;wN+=.6*MM+6.4*MM;
+  let wC=6.4*MM;for(const c of[S.c1,S.c2]){if(c.id)wC+=BT[c.id].w+.4*MM;wC+=6.4*MM+.4*MM}
+  const endN=xN0+wN+9*MM,endC=xN0+wC+8*MM,W=Math.max(endN,endC)+9*MM+pad;
+  cv.width=W;cv.height=H;
+  cx.fillStyle='#1d1f22';cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(255,255,255,.09)';cx.lineWidth=1;
+  for(let x=0;x<W;x+=10*MM){cx.beginPath();cx.moveTo(x+.5,0);cx.lineTo(x+.5,H);cx.stroke()}
+  for(let y=0;y<H;y+=10*MM){cx.beginPath();cx.moveTo(0,y+.5);cx.lineTo(W,y+.5);cx.stroke()}
+  const ring=P(S.ring).c;
+  cx.lineWidth=3.4*MM;cx.strokeStyle=shade(ring,-.3);cx.beginPath();cx.arc(rx,mid+.6*MM,R,0,7);cx.stroke();
+  cx.strokeStyle=shade(ring,-.05);cx.beginPath();cx.arc(rx,mid,R,0,7);cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=.9*MM;cx.beginPath();cx.arc(rx,mid,R,3.6,4.9);cx.stroke();
+  hits.push({x:rx-R-2*MM,y:mid-R-2*MM,w:2*R+4*MM,h:2*R+4*MM,t:'ring'});
+  cord([[kEnd-3*MM,mid-1.2*MM],[kEnd+5*MM,mid-4*MM],[xN0-3*MM,yN+.3*MM],[xN0+4*MM,yN],[endN,yN]],tali);
+  cord([[kEnd-3*MM,mid+1.2*MM],[kEnd+5*MM,mid+4*MM],[xN0-3*MM,yC-.3*MM],[xN0+4*MM,yC],[endC,yC]],tali);
+  knot(kx,mid,kw,9*MM,tali);knot(endN-2*MM,yN,9*MM,7*MM,tali);knot(endC-2*MM,yC,9*MM,7*MM,tali);
+  hits.push({x:kx,y:mid-5*MM,w:kw,h:10*MM,t:'tali'});
+  let x=xN0;x+=bead(x,yN,S.beads[0],'bead0')+.6*MM;
+  const base=P(S.base).c;
+  L.forEach((ch,i)=>{x+=piece(A.letters[ch],base,P(topColor(i)).c,x,yN,'base',S.mode==='mix'?'L'+i:S.mode==='two'?(i%2?'twoB':'twoA'):'one')+GAP});
+  x+=.6*MM-GAP;bead(x,yN,S.beads[1],'bead1');
+  x=xN0;x+=bead(x,yC,S.beads[2],'bead2')+.4*MM;
+  [S.c1,S.c2].forEach((c,i)=>{
+    if(c.id)x+=bit(c.id,x,yC,'c'+(i+1))+.4*MM;
+    x+=bead(x,yC,S.beads[3+i],'bead'+(3+i))+.4*MM;
+  });
+  cx.fillStyle='rgba(255,255,255,.5)';cx.font=`800 ${3.4*MM}px "Baloo 2",sans-serif`;cx.textAlign='right';
+  cx.fillText('yumalab.id',W-3*MM,H-2.5*MM);
+  const hc=$('heroCv');hc.width=W;hc.height=H;hc.getContext('2d').drawImage(cv,0,0);
+  if(!$('cardImg').src)$('cardImg').src=cv.toDataURL('image/png');
+}
+
+function targetInfo(t){
+  if(t==='one')return['Warna huruf',PAL,()=>S.one,v=>S.one=v];
+  if(t==='twoA')return['Huruf warna A',PAL,()=>S.two[0],v=>S.two[0]=v];
+  if(t==='twoB')return['Huruf warna B',PAL,()=>S.two[1],v=>S.two[1]=v];
+  if(t==='base')return['Body huruf',PAL,()=>S.base,v=>S.base=v];
+  if(t==='tali')return['Tali paracord',TALI,()=>S.tali,v=>S.tali=v];
+  if(t==='ring')return['Ring',RING,()=>S.ring,v=>S.ring=v];
+  if(t[0]==='L'){const i=+t.slice(1);return['Huruf '+(letters()[i]||''),PAL,()=>topColor(i),v=>S.mix[i]=v]}
+  if(t.startsWith('bead')){const i=+t.slice(4);return['Manik '+(i+1),PAL,()=>S.beads[i],v=>S.beads[i]=v]}
+  return['Huruf',PAL,()=>S.one,v=>S.one=v];
+}
+const tabOf=t=>t==='tali'||t==='ring'||t.startsWith('bead')?'tali':'huruf';
+function chip(t,label){const p=P(targetInfo(t)[2]());
+  return `<button class="chip${S.target===t?' on':''}" data-t="${t}"><i style="background:${p.c}"></i>${label}</button>`}
+function renderControls(){
+  const L=letters();
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+  document.querySelectorAll('.p').forEach(p=>p.classList.toggle('on',p.id==='p-'+S.tab));
+  $('nameinfo').textContent=L.length?`${L.length} huruf · maks. 10`:'Ketik nama (A–Z)';
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  let h='';
+  if(S.mode==='one')h+=chip('one','Huruf');
+  if(S.mode==='two')h+=chip('twoA','Warna A')+chip('twoB','Warna B');
+  if(S.mode==='mix')h+=L.map((ch,i)=>chip('L'+i,ch)).join('');
+  $('letterTargets').innerHTML=h+chip('base','Body');
+  const k=S.slot,c=S['c'+k];
+  document.querySelectorAll('#cslot button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===k));
+  $('thumbs').innerHTML=CHARMS.map(x=>`<button data-id="${x.id}" aria-pressed="${c.id===x.id}" title="${x.n}">${x.id?`<img src="${BT[x.id].src}" alt="${x.n}">`:'<span class="x">–</span>'}${x.id||'Tanpa'}</button>`).join('');
+  $('charmT').textContent=c.id?`${c.id} · ${CHARMS.find(x=>x.id===c.id).n}`:'Tanpa beads';
+  $('beadT').innerHTML=S.beads.map((b,i)=>chip('bead'+i,String(i+1))).join('');
+  $('taliT').innerHTML=chip('tali','Tali')+chip('ring','Ring');
+  $('pal').style.display=S.tab==='pesan'||S.tab==='charm'?'none':'';
+  if(S.tab==='charm'||S.tab==='pesan'){}
+  const [label,list,get]=targetInfo(S.target),cur=get();
+  $('palFor').textContent=label;$('palNote').textContent=P(cur)?.f||'';
+  $('sw').innerHTML=list.map(p=>`<button data-v="${p.id}" aria-pressed="${p.id===cur}" title="${p.f||p.n}"><i style="background:${p.c}"></i>${p.n}</button>`).join('');
+  renderOrder();
+}
+function renderOrder(){
+  const L=letters(),n=L.length,nm=id=>P(id).n;
+  $('vWarna').textContent=S.mode==='two'?'Two color':S.mode==='mix'?'Mix':(SHOPEE[S.one]||'Mix');
+  $('vJml').textContent=n<=3?'1-3':n<=6?'4-6':'7-10';
+  let t=`NAMA: ${L.join('')||'-'}\nPILIHAN: ${S.mode==='one'?'SATU WARNA':S.mode==='two'?'TWO TONE':'MIX'}\n`;
+  if(S.mode==='one')t+=`WARNA HURUF: ${nm(S.one)}\n`;else L.forEach((ch,i)=>t+=`${ch} : ${nm(topColor(i))}\n`);
+  t+=`BODY HURUF: ${nm(S.base)}\n`;
+  const bs=[S.c1,S.c2].map(c=>c.id).filter(Boolean);t+=`BEAD : ${bs.length?bs.join(' dan '):'-'}\n`;
+  t+=`MANIK: ${S.beads.map(nm).join(', ')}\nTALI: ${nm(S.tali)}\nRING: ${nm(S.ring)}`;
+  $('txt').textContent=t;
+}
+function update(){renderControls();draw();try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
+
+$('heroName').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;S.name=v;S.mix={};$('name').value=v;update()});
+$('name').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;$('heroName').value=v;S.name=v;S.mix={};if(S.target[0]==='L')S.target='base';update()});
+$('mode').addEventListener('click',e=>{const m=e.target.closest('button')?.dataset.m;if(!m)return;
+  if(m==='mix'&&S.mode!=='mix'){S.mix={};letters().forEach((_,i)=>S.mix[i]=topColor(i))}
+  S.mode=m;S.target=m==='one'?'one':m==='two'?'twoA':'L0';update()});
+$('cslot').addEventListener('click',e=>{const s=e.target.closest('button')?.dataset.s;if(!s)return;S.slot=+s;update()});
+document.querySelector('nav').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.tab;if(!t)return;S.tab=t;
+  if(t==='huruf'&&tabOf(S.target)!=='huruf')S.target=S.mode==='one'?'one':S.mode==='two'?'twoA':'L0';
+  if(t==='tali'&&tabOf(S.target)!=='tali')S.target='tali';
+  update()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-t]');if(c){S.target=c.dataset.t;update();return}
+  const th=e.target.closest('#thumbs [data-id]');if(th){S['c'+S.slot].id=th.dataset.id;update();return}
+  const sw=e.target.closest('#sw [data-v]');if(sw){targetInfo(S.target)[3](sw.dataset.v);update()}
+});
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;
+  for(let i=hits.length-1;i>=0;i--){const h=hits[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){
+    if(h.t[0]==='c'){S.slot=+h.t[1];S.tab='charm';update();return}
+    S.target=(h.tb&&S.target===h.t)?h.tb:h.t;S.tab=tabOf(S.target);
+    update();return}}
+});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+$('rndBead').addEventListener('click',()=>{S.beads=S.beads.map(()=>pick(BEADS));update()});
+$('rndAll').addEventListener('click',()=>{
+  const tops=['pink','ungu','sky','biru','tosca','terra','merah','oranye','kuning'];
+  S.mode=pick(['one','one','two']);S.one=pick(tops);S.two=[pick(tops),pick(tops)];while(S.two[1]===S.two[0])S.two[1]=pick(tops);
+  S.base=Math.random()<.85?'krem':'putih';S.tali=pick(TALI).id;S.ring=Math.random()<.6?'r'+S.tali.slice(1):pick(RING).id;S.beads=S.beads.map(()=>pick(BEADS));
+  const cs=CHARMS.slice(1);S.c1={id:pick(cs).id};do{S.c2={id:pick(cs).id}}while(S.c2.id===S.c1.id);
+  if(tabOf(S.target)==='huruf')S.target=S.mode==='one'?'one':'twoA';update()});
+function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1400)}
+$('copy').addEventListener('click',async()=>{const t=$('txt').textContent;
+  try{await navigator.clipboard.writeText(t);toast('Teks pesanan disalin')}
+  catch(e){const r=document.createRange();r.selectNodeContents($('txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Teks ditandai, salin manual')}});
+let dl=null;
+$('save').addEventListener('click',()=>{$('dimg').src=cv.toDataURL('image/png');$('dl').hidden=!dl;$('dlg').showModal()});
+$('dclose').addEventListener('click',()=>$('dlg').close());
+$('dl').addEventListener('click',()=>{cv.toBlob(async b=>{try{await dl.save({filename:`bagcharm-${letters().join('')||'nama'}.png`,data:b})}catch(e){toast('Unduhan dibatalkan')}},'image/png')});
+try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+
+function boot(saved){
+  if(saved&&saved.name!==undefined)S=Object.assign(S,saved);
+  if(!S.ring)S.ring='r'+S.tali.slice(1);
+  for(const k of['c1','c2'])if(S[k].id&&!/^B\d+$/.test(S[k].id))S[k]={id:k==='c1'?'B1':'B6'};
+  $('name').value=S.name;$('heroName').value=S.name;
+  Promise.all([fetch('assets.json').then(r=>r.json()),fetch('bits.json').then(r=>r.json())]).then(([d,bt])=>{
+    A=d;BT=bt;const w=[];
+    const add=src=>{const im=new Image();im.src=src;IM[src]=im;w.push(im.decode().catch(()=>{}))};
+    for(const k in d.letters)for(const p of['base','top'])add(d.letters[k][p]);
+    for(const k in bt)add(bt[k].src);
+    return Promise.all(w);
+  }).then(()=>{update();document.fonts?.ready?.then(draw)});
+}
+function route(){document.body.classList.toggle('gen',location.hash==='#bag-charm');if(location.hash==='#bag-charm')draw();else scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+const hot=window.claude?.hot;
+if(hot?.ready)hot.ready(d=>boot(d));else boot(hot?.data);
+}
+</script>
+</body>
+</html>
