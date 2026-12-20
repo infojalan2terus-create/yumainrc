@@ -85,7 +85,7 @@ async function load(){
     const pr=Object.entries(pm).filter(([p])=>/^\d+$/.test(p)).sort((a,b)=>(b[1].shop-a[1].shop)||(b[1].pview-a[1].pview)).slice(0,15);
     $('prod').innerHTML=pr.length?pr.map(([p,v])=>`<tr><td><a href="https://shopee.co.id/product/285781950/${p}" target="_blank" rel="noopener" style="color:inherit">${esc(names[p]||p)}</a></td><td class="n">${nf(v.pview)}</td><td class="n"><b>${nf(v.shop)}</b></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Belum ada klik di periode ini.</td></tr>';
     $('src').innerHTML=d.bySrc.length?d.bySrc.map(x=>`<tr><td>${esc(x.s||'tidak diketahui')}</td><td class="n">${nf(x.n)}</td><td class="n">${nf(x.u)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Belum ada kunjungan.</td></tr>';
-    $('oth').innerHTML=[['Buka generator bag charm','gen'],['Salin kode voucher','voucher'],['Klik WhatsApp grosir','wa']].map(([l,e])=>`<tr><td>${l}</td><td class="n"><b>${nf(g(e).n)}</b></td></tr>`).join('');
+    $('oth').innerHTML=[['Buka generator bag charm','gen'],['Kode desain dibuat','design'],['Bagikan ke Story / teman','share'],['Buka kapsul beads','gacha'],['Selesai kuis kado','quiz'],['Lacak desain','lacak'],['Salin kode voucher','voucher'],['Klik WhatsApp grosir','wa']].map(([l,e])=>`<tr><td>${l}</td><td class="n"><b>${nf(g(e).n)}</b></td></tr>`).join('');
     const now=new Date();$('upd').textContent=`Data ${days===1?'hari ini':days+' hari terakhir'} · dimuat ${now.getHours().toString().padStart(2,'0')}.${now.getMinutes().toString().padStart(2,'0')}`;
   }catch(e){$('upd').textContent='Data belum bisa dimuat. Coba muat ulang.'}
 }

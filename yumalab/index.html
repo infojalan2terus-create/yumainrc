@@ -136,6 +136,58 @@ footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);fon
 .grosir>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .grosir>div>div{display:grid;flex:1 1 220px;font-size:13px;color:var(--mute)}.grosir b{font-size:16px;color:var(--ink)}
 .grosir .btn{flex:0 0 auto;min-height:44px;color:#1fa855!important;border-color:#1fa855}
+.play{background:var(--mat);padding:0 0 22px}
+.play .in{max-width:1100px;margin:auto;padding:0 16px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;scrollbar-width:none}
+.pcard{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:0;border-radius:18px;padding:14px;cursor:pointer;color:#fff;font:inherit;min-height:76px}
+.pcard b{font-size:15px}.pcard span:not(.pi){grid-column:2;font-size:12px;opacity:.85}
+.pcard .pi{grid-row:1/3;width:44px;height:44px;border-radius:14px;background:#ffffff26 center/26px no-repeat}
+.pcard.g{background:linear-gradient(135deg,#e8457a,#b8336a)}.pcard.q{background:linear-gradient(135deg,#ee4d2d,#c33a1c)}.pcard.l{background:linear-gradient(135deg,#2d6cdf,#1f4fa8)}
+.pcard.g .pi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='white'/%3E%3C/svg%3E")}
+.pcard.q .pi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='3' y='9' width='18' height='12' rx='2'/%3E%3Cpath d='M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1c0 0 6 2 6-1s-4-3-6 1'/%3E%3C/svg%3E")}
+.pcard.l .pi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='2' y='7' width='13' height='10' rx='1'/%3E%3Cpath d='M15 10h4l3 3v4h-7'/%3E%3Ccircle cx='7' cy='18' r='2' fill='white'/%3E%3Ccircle cx='18' cy='18' r='2' fill='white'/%3E%3C/svg%3E")}
+#sheet{width:min(94vw,480px);max-height:88dvh}
+#sheet .oh{display:flex;align-items:center;margin-bottom:10px}#sheet .oh b{flex:1;font:800 20px "Baloo 2",sans-serif}
+#sheet .x{border:0;background:var(--line);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--ink)}
+#sheet h4{margin:16px 0 8px;font-size:14px}
+.cap{display:grid;justify-items:center;text-align:center;gap:8px}
+.capsule{width:130px;height:130px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(180deg,#e8457a 0 50%,#f5f0f3 50%);box-shadow:inset 0 -10px 20px #0002,0 10px 24px -8px #e8457a99;position:relative}
+.capsule span{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff;border:5px solid #241a22}
+.capsule.shake{animation:shk2 .9s}@keyframes shk2{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:scale(1.15)}}
+.win{display:grid;justify-items:center;text-align:center;gap:6px;padding:14px;border-radius:18px;background:var(--mat);color:#fff;position:relative}
+.win img{width:130px;height:130px;object-fit:contain}.win small{opacity:.8}
+.win.rare{background:radial-gradient(circle at 50% 35%,#7a4a10,#1d1f22 70%);box-shadow:0 0 0 3px #f5b82e}
+.win .tag{position:absolute;top:10px;left:10px;background:#f5b82e;color:#241a22;font-weight:800;font-size:11px;border-radius:6px;padding:2px 7px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.col{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.col div{aspect-ratio:1;border-radius:10px;background:var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.col div.own{background:var(--mat)}.col img{width:80%;height:80%;object-fit:contain}.col span{color:var(--mute);font-weight:800}
+.col i{position:absolute;bottom:1px;right:3px;font-style:normal;font-size:9px;font-weight:800;color:var(--mute)}
+.qprog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.qprog i{display:block;height:100%;background:#ee4d2d}
+.qn{font-size:12px;font-weight:800;color:var(--mute);margin:10px 0 2px}.qq{font:800 22px/1.2 "Baloo 2",sans-serif;margin:0 0 12px!important}
+.qopts{display:grid;gap:8px}.qopts button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;text-align:left;padding:10px 14px;cursor:pointer}
+.qopts button:hover{border-color:#ee4d2d}
+.lnk{border:0;background:none;color:var(--acc);font:800 14px Nunito,sans-serif;margin-top:12px;cursor:pointer;min-height:40px}
+.qres{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.qres .pc .nm{font-size:13px}
+.vcode2{display:grid;place-items:center;border-radius:10px;background:#1fa855;color:#fff!important;font:800 14px Nunito,sans-serif;padding:8px 12px}
+.lk{display:flex;gap:8px}.lk input{flex:1;font:800 18px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink);min-width:0}
+.lk .btn{flex:none}
+.lkres{margin-top:12px;display:grid;gap:8px}.lkres img{width:100%;border-radius:12px;background:var(--mat)}
+.lkh b{color:#ee4d2d;font-family:ui-monospace,Menlo,monospace}
+.steps2{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+.steps2 li{padding-left:28px;position:relative;font-weight:700;color:var(--mute)}
+.steps2 li::before{content:"";position:absolute;left:4px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.steps2 li.on{color:var(--ink)}.steps2 li.on::before{background:#1fa855;border-color:#1fa855}
+.edu{max-width:1100px;margin:auto;padding:26px 16px 0}
+.edu h3{font:800 26px/1.05 "Baloo 2",sans-serif;margin:0 0 10px}
+.esteps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.esteps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.esteps b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.fil{display:flex;gap:6px;flex-wrap:wrap}.fil span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px}
+.fil i{width:20px;height:20px;border-radius:50%;border:2px solid #0002}
+#store.dt .play,#store.dt .edu{display:none}
+#sheet a{color:inherit;text-decoration:none}#sheet .pc .go{color:#fff}#sheet .pc{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}#sheet .pc .im{aspect-ratio:1;background:var(--soft,#f3ece6);position:relative}#sheet .pc .im img{width:100%;height:100%;object-fit:cover;display:block}#sheet .pc .b{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+
 #app .btn:disabled{opacity:.5}
 </style>
 <div id="store">
@@ -150,6 +202,11 @@ footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);fon
     </div>
     <canvas id="heroCv" width="600" height="250" aria-label="Contoh bag charm"></canvas>
   </div></div>
+  <div class="play"><div class="in">
+    <button class="pcard g" data-open="gacha"><span class="pi" aria-hidden="true"></span><b>Kapsul beads harian</b><span id="gachaHint">1 kapsul gratis menunggu hari ini</span></button>
+    <button class="pcard q" data-open="kuis"><span class="pi" aria-hidden="true"></span><b>Cari kado yang pas</b><span>4 pertanyaan, 3 rekomendasi</span></button>
+    <button class="pcard l" data-open="lacak"><span class="pi" aria-hidden="true"></span><b>Lacak desainmu</b><span>Cek status kode YL-</span></button>
+  </div></div>
   <div class="shelf" id="shelf">
     <h3>Etalase</h3>
     <p class="sub">Semua produk Yumalab ada di toko Shopee kami. Ketuk produk untuk detail, atau langsung lihat di Shopee.</p>
@@ -157,6 +214,17 @@ footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);fon
     <div class="cats" id="cats"></div>
     <div class="grid" id="grid"></div>
     <p class="hint2">Harga dan jumlah terjual diambil dari toko Shopee kami dan bisa berubah karena promo.</p>
+  </div>
+  <div class="edu">
+    <h3>Dari filamen jadi gantungan</h3>
+    <div class="esteps">
+      <div><b>1 · Desain</b>Namamu disusun huruf demi huruf, warnanya kamu yang pilih di website.</div>
+      <div><b>2 · Dicetak lapis demi lapis</b>Printer 3D melelehkan filamen PLA dan menumpuknya lapis tipis sampai huruf berbentuk 3D.</div>
+      <div><b>3 · Dirakit tangan</b>Huruf, beads, dan manik dirangkai ke tali paracord dan ring.</div>
+      <div><b>4 · Dicek & dikemas</b>Setiap huruf dicek ejaannya sebelum dikirim dari Bandung.</div>
+    </div>
+    <p class="sub" style="margin-top:14px">Warna filamen yang kami pakai</p>
+    <div class="fil" id="fil"></div>
   </div>
   <div class="how">
     <h3>Cara pesan</h3>
@@ -258,7 +326,7 @@ dialog::backdrop{background:#000a}
       </div>
       <div class="row" style="margin-top:6px">
         <button class="btn ghost" id="copy">Salin teks</button>
-        <button class="btn ghost" id="save">Gambar</button>
+        <button class="btn ghost" id="story">Bagikan ke Story</button><button id="save" hidden></button>
       </div>
       <div class="lab">Kamu akan dapat kode desain pendek. Cukup tulis kodenya di catatan pesanan Shopee. Pre-order, maks. 5 hari.</div>
     </div>
@@ -266,6 +334,7 @@ dialog::backdrop{background:#000a}
   <div id="pal"><div class="t">Mewarnai: <em id="palFor"></em><span id="palNote"></span></div><div id="sw"></div></div>
 </div>
 <div id="toast"></div>
+<dialog id="sheet" aria-labelledby="sheetT"><div class="oh"><b id="sheetT"></b><button class="x" id="sheetX" aria-label="Tutup">✕</button></div><div id="sheetBody"></div></dialog>
 <dialog id="ord" aria-labelledby="ordH">
   <div class="oh"><b id="ordH">Desainmu siap dipesan</b><button class="x" id="ordX" aria-label="Tutup">✕</button></div>
   <img id="ordImg" alt="Desain bag charm">
@@ -275,6 +344,7 @@ dialog::backdrop{background:#000a}
     <li>Checkout seperti biasa</li>
     <li>Tempel kode di <b>Pesan untuk penjual</b><br><small>Lupa? Kirim kode atau gambar ini lewat chat Shopee.</small></li>
   </ol>
+  <div class="row" style="margin-bottom:6px"><button class="btn ghost" id="ordStory" style="flex:1">Bagikan ke Story</button></div>
   <div class="row"><a class="btn" id="ordGo" style="background:#ee4d2d" href="https://shopee.co.id/product/285781950/52273384802" target="_blank" rel="noopener">Buka Shopee →</a><a class="btn ghost" id="ordSave" download="desain-yumalab.png" href="#">Simpan gambar</a></div>
   <p class="lab" id="ordMsg" style="text-align:center"></p>
 </dialog>
@@ -502,8 +572,29 @@ $('order').addEventListener('click',async()=>{
   catch(e){$('ordCode').textContent='–';$('ordMsg').textContent='Kode belum bisa dibuat (cek internet). Pakai "Salin teks" lalu tempel di catatan Shopee.'}});
 $('ordCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ordCode').textContent);$('ordMsg').textContent='Kode tersalin ✓'}catch(e){$('ordMsg').textContent='Tahan kode di atas untuk menyalin.'}});
 $('ordX').addEventListener('click',()=>$('ord').close());
+$('ordStory').addEventListener('click',shareStory);
 $('ordGo').addEventListener('click',()=>{try{window.yumaTrack&&window.yumaTrack('shop','52273384802')}catch(e){}});
 function update(){renderControls();draw();try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
+window.yumaGen={setBead(id){S.c1={id};S.slot=1;S.tab='charm';try{update()}catch(e){}},pal:PAL};
+function storyCard(){
+  draw();const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3a2236');gr.addColorStop(.55,'#1d1f22');gr.addColorStop(1,'#151618');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.textAlign='center';g.fillStyle='#ffb3cc';g.font='800 46px Nunito,sans-serif';g.fillText('GANTUNGAN NAMAKU',W/2,360);
+  const nm=letters().join('')||'NAMA';let fs=150;g.font=`800 ${fs}px "Baloo 2",Nunito,sans-serif`;while(g.measureText(nm).width>W-140&&fs>60){fs-=8;g.font=`800 ${fs}px "Baloo 2",Nunito,sans-serif`}
+  g.fillStyle='#fff';g.fillText(nm,W/2,360+fs+10);
+  const iw=W-80,ih=cv.height*iw/cv.width,iy=640;g.fillStyle='#24262a';const r=36;g.beginPath();g.roundRect?g.roundRect(40,iy-30,iw,ih+60,r):g.rect(40,iy-30,iw,ih+60);g.fill();g.drawImage(cv,40,iy,iw,ih);
+  g.fillStyle='#d8cfd5';g.font='700 44px Nunito,sans-serif';g.fillText('Desain sendiri warnanya di',W/2,1560);
+  g.fillStyle='#ee4d2d';g.font='800 64px Nunito,sans-serif';g.fillText('yumainrc.com/yumalab',W/2,1650);
+  g.fillStyle='#8f868d';g.font='700 34px Nunito,sans-serif';g.fillText('Huruf 3D print · dibuat di Bandung',W/2,1730);
+  return c}
+async function shareStory(){
+  const c=storyCard();const nm=letters().join('')||'nama';const link='https://yumainrc.com/yumalab/?src=share';
+  try{window.yumaTrack&&window.yumaTrack('share','story')}catch(e){}
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],`yumalab-${nm}.png`,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Gantungan namaku, desain sendiri di '+link});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('Gambar tersimpan. Unggah ke Story ya!')}
+$('story').addEventListener('click',shareStory);
 
 $('heroName').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;S.name=v;S.mix={};$('name').value=v;update()});
 $('name').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;$('heroName').value=v;S.name=v;S.mix={};if(S.target[0]==='L')S.target='base';update()});
@@ -668,7 +759,102 @@ addEventListener('hashchange',sroute);
 $('vbar').innerHTML=(VOUCHER.code?voucherBox():'')+`<div class="trust"><span><b>★ ${SHOP_RATING}</b> penilaian toko</span><span><b id="soldAll">–</b> terjual</span>${PERKS.slice(0,2).map(x=>`<span>${x}</span>`).join('')}</div>`;
 $('grosir').innerHTML=`<div><b>Pesan banyak?</b><span>Souvenir kelas, acara, atau seragam komunitas (min. 20 pcs). Harga khusus, chat langsung.</span></div><a class="btn ghost" data-wa href="https://wa.me/${WA_GROSIR}?text=${encodeURIComponent('Halo Yumalab, saya mau tanya pesanan grosir/souvenir (min. 20 pcs).')}" target="_blank" rel="noopener">Chat WhatsApp</a>`;
 track('view');
-fetch('products.json').then(r=>r.json()).then(d=>{P=d.map(prep);const tot=P.reduce((a,p)=>a+p.sold,0);$('soldAll').textContent=tot>=1000?(Math.floor(tot/100)/10).toString().replace('.',',')+'RB+':tot;renderShelf();sroute()}).catch(()=>{$('grid').innerHTML='<p class="sub">Etalase belum bisa dimuat.</p>'});
+window.yumaCard=card;window.yumaVoucher=VOUCHER;
+fetch('products.json').then(r=>r.json()).then(d=>{P=d.map(prep);window.yumaProducts=P;window.dispatchEvent(new Event('yuma:products'));const tot=P.reduce((a,p)=>a+p.sold,0);$('soldAll').textContent=tot>=1000?(Math.floor(tot/100)/10).toString().replace('.',',')+'RB+':tot;renderShelf();sroute()}).catch(()=>{$('grid').innerHTML='<p class="sub">Etalase belum bisa dimuat.</p>'});
+}
+</script>
+<script>
+{
+// ===== Main & temukan: gacha beads, kuis kado, lacak desain =====
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API='https://yumalab-stats.infojalan2terus.workers.dev';
+const tr=(e,p)=>{try{window.yumaTrack&&window.yumaTrack(e,p||'')}catch(x){}};
+const NAMES=['Bintang biru','Bunga hijau','Awan','Sakura hijau','Sakura pink','Bunga pink bulat','Bunga biru','Bunga putih bulat','Hati','Bintang pink','Bunga kuning','Bunga biru kuning','Bunga krem','Bunga hijau bulat','Ambulans hijau','Headphone','Bola sepak','Bola basket','Stik game biru','Stik game krem','Pesawat','Kopi','Mobil damkar','Gameboy','Ambulans merah','Mobil'];
+const RARE=['B16','B19','B20','B23','B24','B26'];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let BITS=null;const bits=()=>BITS||(BITS=fetch('bits.json').then(r=>r.json()).catch(()=>({})));
+const sheet=$('sheet'),body=$('sheetBody');
+function open(html,title){$('sheetT').textContent=title;body.innerHTML=html;if(!sheet.open)sheet.showModal()}
+$('sheetX').addEventListener('click',()=>{sheet.close()});
+sheet.addEventListener('close',()=>{if(/^#(gacha|kuis|lacak)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
+// ---------- gacha ----------
+function gState(){return ls.get('yl_gacha',{last:'',got:'',col:{}})}
+function gHint(){const s=gState();$('gachaHint').textContent=s.last===dayKey()?'Sudah dibuka hari ini · koleksi '+Object.keys(s.col).length+'/26':'1 kapsul gratis menunggu hari ini'}
+async function gacha(){
+  const s=gState(),done=s.last===dayKey(),B=await bits();
+  const col=Object.keys(s.col);
+  const grid=`<div class="col">${NAMES.map((n,i)=>{const id='B'+(i+1);return `<div class="${s.col[id]?'own':''}" title="${id} ${esc(n)}">${s.col[id]&&B[id]?`<img src="${B[id].src}" alt="${id}">`:'<span>?</span>'}<i>${id}</i></div>`}).join('')}</div>`;
+  if(!done){
+    open(`<div class="cap"><button class="capsule" id="capBtn" aria-label="Buka kapsul"><span></span></button><p><b>Ketuk kapsulnya!</b><br><small>Satu kapsul gratis per hari. Kumpulkan 26 beads, ada 6 yang langka.</small></p></div><h4>Koleksimu ${col.length}/26</h4>${grid}`,'Kapsul beads harian');
+    $('capBtn').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('shake');b.disabled=true;
+      const rare=Math.random()<.14;const pool=rare?RARE:NAMES.map((_,i)=>'B'+(i+1)).filter(x=>!RARE.includes(x));const id=pool[Math.floor(Math.random()*pool.length)];
+      s.last=dayKey();s.got=id;s.col[id]=(s.col[id]||0)+1;ls.set('yl_gacha',s);tr('gacha',id);
+      setTimeout(()=>{gHint();gacha()},900)});
+    return}
+  const id=s.got,i=+id.slice(1)-1,rare=RARE.includes(id),V=window.yumaVoucher||{};
+  open(`<div class="win${rare?' rare':''}">${rare?'<span class="tag">LANGKA</span>':''}${B[id]?`<img src="${B[id].src}" alt="${id}">`:''}<b>${id} · ${esc(NAMES[i])}</b><small>Bead keberuntunganmu hari ini. Kapsul berikutnya besok.</small></div>
+   ${rare&&V.code?`<div class="vbox"><div><b>Hadiah bead langka!</b><span>Voucher ${esc(V.code)} potongan Rp${(V.val||0).toLocaleString('id-ID')}</span></div><button class="vcode" data-code="${esc(V.code)}">${esc(V.code)}<small>Salin</small></button></div>`:''}
+   <div class="row2"><button class="btn" id="useBead">Pakai di desainku</button><button class="btn ghost" id="shareBead">Pamer ke teman</button></div>
+   <h4>Koleksimu ${col.length}/26</h4>${grid}`,'Kapsul beads harian');
+  $('useBead').addEventListener('click',()=>{sheet.close();try{window.yumaGen&&window.yumaGen.setBead(id)}catch(e){}location.hash='#bag-charm'});
+  $('shareBead').addEventListener('click',async()=>{const t=`Aku dapat bead ${NAMES[i]}${rare?' (LANGKA!)':''} di kapsul Yumalab. Coba punyamu:`,u='https://yumainrc.com/yumalab/?src=share#gacha';tr('share','gacha');
+    try{if(navigator.share){await navigator.share({text:t,url:u});return}}catch(e){return}
+    try{await navigator.clipboard.writeText(t+' '+u);$('shareBead').textContent='Link tersalin ✓'}catch(e){}});
+}
+// ---------- kuis kado ----------
+const QS=[
+ ['Kadonya untuk siapa?',['Diri sendiri','Anak / keponakan','Sahabat / pasangan','Guru / rekan kerja','Satu kelas / rombongan']],
+ ['Momennya apa?',['Ulang tahun','Wisuda / kenaikan kelas','Ramadhan / Lebaran','Tanpa alasan, iseng aja']],
+ ['Dia paling suka yang…',['Ada namanya','Lucu, bisa dimainin','Bernuansa Islami','Hiasan meja / rumah']],
+ ['Budget per barang?',['Di bawah Rp30rb','Rp30–60rb','Di atas Rp60rb']]];
+let qa=[];
+function kuis(){
+  const k=qa.length;
+  if(k<QS.length){const [q,opts]=QS[k];
+    open(`<div class="qprog"><i style="width:${k/QS.length*100}%"></i></div><p class="qn">Pertanyaan ${k+1} dari ${QS.length}</p><h4 class="qq">${q}</h4><div class="qopts">${opts.map((o,j)=>`<button data-a="${j}">${o}</button>`).join('')}</div>${k?'<button class="lnk" id="qBack">← Kembali</button>':''}`,'Cari kado yang pas');
+    body.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{qa.push(+b.dataset.a);kuis()}));
+    $('qBack')?.addEventListener('click',()=>{qa.pop();kuis()});return}
+  const P=window.yumaProducts||[];const [who,when,like,bud]=qa;
+  const want=[['bag','clk'],['fid','clk'],['isl'],['dek','mej']][like];
+  const score=p=>{let s=0;const e=p.eff(p.min);
+    if(want.includes(p.c))s+=10;if(when===2&&p.c==='isl')s+=6;if(who===1&&(p.c==='fid'||p.c==='bag'))s+=3;if(who===3&&(p.c==='mej'||p.c==='isl'||p.c==='dek'))s+=3;if(who===4&&(p.c==='bag'||p.c==='clk'||p.c==='fid'))s+=3;
+    if(like===0&&p.custom)s+=4;const lim=[[0,30000],[30000,60000],[60000,1e9]][bud];if(e>=lim[0]&&e<lim[1])s+=5;else s-=Math.min(6,Math.abs(e-(e<lim[0]?lim[0]:lim[1]))/10000);
+    return s+Math.log10(1+p.sold)};
+  const top=[...P].sort((a,b)=>score(b)-score(a)).slice(0,3);
+  tr('quiz',top.map(p=>p.id).join(','));
+  open(`<p class="qn">Rekomendasi untukmu</p><div class="qres">${top.map(p=>window.yumaCard?window.yumaCard(p):'').join('')}</div>
+   ${who===4?`<div class="vbox"><div><b>Untuk satu kelas / rombongan?</b><span>Pesan min. 20 pcs dapat harga khusus.</span></div><a class="vcode2" data-wa href="https://wa.me/6282312915175?text=${encodeURIComponent('Halo Yumalab, saya mau tanya pesanan grosir/souvenir (min. 20 pcs).')}" target="_blank" rel="noopener">Chat WA</a></div>`:''}
+   <button class="lnk" id="qAgain">Ulangi kuis</button>`,'Cari kado yang pas');
+  $('qAgain').addEventListener('click',()=>{qa=[];kuis()});
+}
+// ---------- lacak desain ----------
+const STEP=[['baru','Desain tersimpan'],['dipesan','Pesanan diterima'],['diproduksi','Sedang dicetak'],['selesai','Selesai & dikirim']];
+function lacak(pre){
+  open(`<p class="small">Masukkan kode desain dari website (YL-XXXXXX).</p><form id="lk" class="lk"><input id="lkIn" placeholder="YL-XXXXXX" autocomplete="off" autocapitalize="characters" aria-label="Kode desain" value="${esc(pre||'')}"><button class="btn">Lacak</button></form><div id="lkOut"></div>`,'Lacak desainmu');
+  $('lk').addEventListener('submit',async e=>{e.preventDefault();const c=$('lkIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^YL/,'').slice(0,6);
+    const out=$('lkOut');if(c.length!==6){out.innerHTML='<p class="miss">Kode terdiri dari 6 huruf/angka setelah YL-.</p>';return}
+    out.innerHTML='<p class="small">Mencari…</p>';tr('lacak',c);ls.set('yl_last_code',c);
+    try{const r=await fetch(API+'/d/'+c);if(r.status===404){out.innerHTML='<p class="miss">Kode tidak ditemukan. Cek lagi penulisannya.</p>';return}
+      const d=await r.json();const idx=d.status==='batal'?-1:STEP.findIndex(s=>s[0]===d.status);
+      out.innerHTML=`<div class="lkres"><img src="${API}/img/${c}" alt="Desain ${esc(d.name)}"><div class="lkh"><b>YL-${c}</b> · ${esc(d.name)} · ${esc(d.varian)}</div>
+       ${idx<0?'<p class="miss">Pesanan ini dibatalkan.</p>':`<ol class="steps2">${STEP.map((s,i)=>`<li class="${i<=idx?'on':''}">${s[1]}</li>`).join('')}</ol>`}
+       <p class="small mute">Status diperbarui admin setelah pesanan Shopee masuk. Pastikan kode ini tertulis di catatan pesananmu.</p></div>`}
+    catch(x){out.innerHTML='<p class="miss">Belum bisa terhubung. Coba lagi sebentar.</p>'}});
+  if(pre)$('lk').requestSubmit();
+}
+// ---------- router ----------
+function route(){const h=location.hash;if(sheet.open&&!/^#(gacha|kuis|lacak)$/.test(h))sheet.close();if(h==='#gacha')gacha();else if(h==='#kuis'){qa=[];kuis()}else if(h==='#lacak')lacak(ls.get('yl_last_code',''))}
+addEventListener('hashchange',route);
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{location.hash='#'+b.dataset.open}));
+gHint();
+window.addEventListener('yuma:products',()=>{if(location.hash==='#kuis'&&qa.length>=QS.length)kuis()});
+route();
+// ---------- bukti sosial ----------
+fetch(API+'/stats?days=30').then(r=>r.json()).then(d=>{const n=(d.tot.find(x=>x.e==='design')||{}).n||0;if(n>=10){const s=document.createElement('span');s.textContent=n+' desain dibuat bulan ini';document.querySelector('.perks')?.prepend(s)}}).catch(()=>{});
+// ---------- warna filamen ----------
+try{const pal=(window.yumaGen&&window.yumaGen.pal)||[];$('fil').innerHTML=pal.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.n)}</span>`).join('')}catch(e){}
 }
 </script>
 </body>
