@@ -962,8 +962,9 @@ body.ck{overflow:hidden}body.ck #store,body:not(.ck) #ckapp{display:none}
   <div class="ptab"><a href="#bag-charm">Bag charm</a><a href="#clicker" aria-current="page">Clicker</a></div>
   <div id="ckStage" aria-label="Pratinjau 3D clicker, geser untuk memutar" role="img"></div>
   <p class="note">Geser untuk memutar · warna di layar bisa sedikit beda dari filamen</p>
-  <nav role="tablist" id="ckNav"><button role="tab" data-t="isi">Isi</button><button role="tab" data-t="base">Base</button><button role="tab" data-t="key">Keycap</button><button role="tab" data-t="pesan">Pesan</button></nav>
+  <nav role="tablist" id="ckNav"><button role="tab" data-t="paket">Paket</button><button role="tab" data-t="isi">Isi</button><button role="tab" data-t="base">Base</button><button role="tab" data-t="key">Keycap</button><button role="tab" data-t="pesan">Pesan</button></nav>
   <div id="ckPanel">
+    <div class="ckp" id="ck-paket"><div class="lab" style="margin-top:0">Kombinasi siap pakai (ketuk, lalu putar clicker)</div><div class="pals" id="ckPack"></div><div id="ckKomp" style="margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-size:14px;line-height:1.7"></div></div>
     <div class="ckp" id="ck-isi">
       <div id="ckTok"></div>
       <div class="lab" id="ckInfo"></div>
@@ -996,13 +997,15 @@ body.ck{overflow:hidden}body.ck #store,body:not(.ck) #ckapp{display:none}
 <script>
 {
 const $=id=>document.getElementById(id);
-const BASE=[{id:'ML',n:'Matcha Latte',b:'#EFE6D2',bn:'Bonewhite',f:'#8A9A5B',fn:'Moss Green'},{id:'MO',n:'Mocha Oak',b:'#EFE6D2',bn:'Bonewhite',f:'#6B4A34',fn:'Coklat'},{id:'RS',n:'Rose Sweet',b:'#EFE6D2',bn:'Bonewhite',f:'#F4C6CF',fn:'Soft Pink'},{id:'LM',n:'Lavender Mist',b:'#F7F7F5',bn:'White',f:'#C2B2E6',fn:'Lavender'},{id:'BM',n:'Banana Milk',b:'#EFE6D2',bn:'Bonewhite',f:'#F3DE95',fn:'Pastel Banana'},{id:'MN',n:'Monokrom',b:'#F7F7F5',bn:'White',f:'#2A2A2A',fn:'Black'}];
-const KEY=[{id:'MINT',n:'Mint',k:'#A9DCC5',t:'#6F7F45',tn:'Moss Green'},{id:'OAK',n:'Oak',k:'#C49A6C',t:'#5B3E2B',tn:'Coklat'},{id:'PINK',n:'Pink',k:'#F0809E',t:'#FFFFFF',tn:'White'},{id:'MAUVE',n:'Mauve',k:'#A77BA8',t:'#FFFFFF',tn:'White'},{id:'BANANA',n:'Pastel Banana',k:'#F3DE95',t:'#6B4A34',tn:'Coklat'},{id:'WHITE',n:'White',k:'#F7F7F5',t:'#2A2A2A',tn:'Black'}];
+const BASE=[{id:'ML',n:'Matcha Latte',b:'#EFE6D2',bn:'Bonewhite',f:'#8A9A5B',fn:'Moss Green'},{id:'MO',n:'Mocha Oak',b:'#EFE6D2',bn:'Bonewhite',f:'#6B4A34',fn:'Coklat'},{id:'RS',n:'Rose Sweet',b:'#EFE6D2',bn:'Bonewhite',f:'#F4C6CF',fn:'Soft Pink'},{id:'LM',n:'Lavender Mist',b:'#F7F7F5',bn:'White',f:'#C2B2E6',fn:'Lavender'},{id:'BM',n:'Banana Milk',b:'#EFE6D2',bn:'Bonewhite',f:'#F3DE95',fn:'Pastel Banana'},{id:'MN',n:'Monokrom',b:'#F7F7F5',bn:'White',f:'#2A2A2A',fn:'Black'},{id:'DR',n:'Dusty Rose',b:'#EFE6D2',bn:'Bonewhite',f:'#A77BA8',fn:'Mauve'},{id:'TS',n:'Terracotta Sand',b:'#EFE6D2',bn:'Bonewhite',f:'#C8643B',fn:'Teracota'},{id:'SB',n:'Sky Cloud',b:'#F7F7F5',bn:'White',f:'#6EC1E4',fn:'Skyblue'},{id:'SM',n:'Strawberry Milk',b:'#F7F7F5',bn:'White',f:'#F4C6CF',fn:'Pink baby'},{id:'OG',n:'Olive Grove',b:'#EFE6D2',bn:'Bonewhite',f:'#7A8B3C',fn:'Olive Green'},{id:'PM',n:'Plum Mauve',b:'#A77BA8',bn:'Mauve',f:'#C2B2E6',fn:'Lavender'}];
+const FILN={'#EFE6D2':'Bone white (Elegoo)','#F7F7F5':'Putih (Sunlu)','#F4C6CF':'Pink baby (eSun)','#F0809E':'Pure pink (Bambu Lab)','#7A8B3C':'Olive green (Sunlu)','#F3DE95':'Banana yellow (Panchroma)','#6B4A34':'Brown (Sunlu)','#C2B2E6':'Purple/lavender (Elegoo)','#A77BA8':'Mauve (Panchroma)','#8A9A5B':'Moss green (Panchroma)','#A9DCC5':'Mint (Lenokit)','#C49A6C':'Oak (Sunlu)','#6EC1E4':'Skyblue (Elegoo)','#2A2A2A':'Black (Elegoo)','#C8643B':'Teracota (Panchroma)'};const fnm=h=>FILN[h.toUpperCase()]||h;
+const PACK=[['Matcha Latte','ML','MINT'],['Mocha Cream','MO','OAKB'],['Dusty Rose','DR','SOFT'],['Lavender Mist','LM','MAUVE'],['Banana Milk','BM','BANANA'],['Terracotta Sand','TS','OAKB'],['Sky Cloud','SB','SKY'],['Olive Grove','OG','MINTO'],['Monokrom Elegan','MN','BONEK'],['Plum Mauve','PM','BONEM'],['Strawberry Milk','SM','PINK']];
+const KEY=[{id:'MINT',n:'Mint',k:'#A9DCC5',t:'#8A9A5B',tn:'Moss Green'},{id:'OAK',n:'Oak',k:'#C49A6C',t:'#6B4A34',tn:'Coklat'},{id:'PINK',n:'Pure Pink',k:'#F0809E',t:'#F7F7F5',tn:'White'},{id:'MAUVE',n:'Mauve',k:'#A77BA8',t:'#F7F7F5',tn:'White'},{id:'BANANA',n:'Pastel Banana',k:'#F3DE95',t:'#6B4A34',tn:'Coklat'},{id:'WHITE',n:'White',k:'#F7F7F5',t:'#2A2A2A',tn:'Black'},{id:'SOFT',n:'Soft Pink',k:'#F4C6CF',t:'#A77BA8',tn:'Mauve'},{id:'SKY',n:'Skyblue',k:'#6EC1E4',t:'#F7F7F5',tn:'White'},{id:'OAKB',n:'Oak (huruf bone)',k:'#C49A6C',t:'#EFE6D2',tn:'Bonewhite'},{id:'MINTO',n:'Mint (huruf olive)',k:'#A9DCC5',t:'#7A8B3C',tn:'Olive Green'},{id:'BONEK',n:'Bonewhite (huruf hitam)',k:'#EFE6D2',t:'#2A2A2A',tn:'Black'},{id:'BONEM',n:'Bonewhite (huruf mauve)',k:'#EFE6D2',t:'#A77BA8',tn:'Mauve'}];
 const EMO=[['love','Love'],['bintang','Bintang'],['bulan','Bulan'],['kupu-kupu','Kupu-kupu'],['ikan','Ikan'],['at','@'],['smile','Smile'],['senyum lebar','Senyum lebar'],['mata hati','Mata hati'],['keren','Keren'],['kedip','Kedip'],['sedih','Sedih']];
 const HIJ='ابتثجحخدذرزسشصضطظعغفقكلمنوهي'.split('');
 const HN=['alif','ba','ta','tsa','jim','ha','kho','dal','dzal','ro','zai','sin','syin','shod','dhod','tho','zho','ain','ghoin','fa','qof','kaf','lam','mim','nun','wau','ha','ya'];
 const MAX=8;
-let S={tok:['S','A','R','A','H'],base:'ML',key:'MINT',tab:'isi'};
+let S={tok:['S','A','R','A','H'],base:'ML',key:'MINT',tab:'paket'};
 try{const s=JSON.parse(localStorage.getItem('yl_ck')||'null');if(s&&Array.isArray(s.tok))S={...S,...s}}catch(e){}
 const nameOf=t=>{const e=EMO.find(x=>x[0]===t);if(e)return e[1];const i=HIJ.indexOf(t);if(i>=0)return t+' ('+HN[i]+')';return t};
 // ---------- 3D ----------
@@ -1091,16 +1094,19 @@ function renderTok(){const w=$('ckTok');w.innerHTML='';S.tok.forEach((t,i)=>{con
  inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&S.tok.length){S.tok.pop();update(true)}});w.appendChild(inp);
  $('ckInfo').textContent=S.tok.length+' / '+MAX+' · ketuk huruf untuk menghapus'}
 function renderCtl(){
+ $('ckPack').innerHTML=PACK.map(p=>{const b=BASE.find(x=>x.id===p[1]),k=KEY.find(x=>x.id===p[2]);return `<button data-p="${p[1]}|${p[2]}" aria-pressed="${p[1]===S.base&&p[2]===S.key}"><i style="background:linear-gradient(${b.b} 0 50%,${b.f} 50%);border:3px solid ${k.k}"></i>${p[0]}</button>`}).join('');
  document.querySelectorAll('#ckNav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));document.querySelectorAll('.ckp').forEach(p=>p.classList.toggle('on',p.id==='ck-'+S.tab));
  $('ckBase').innerHTML=BASE.map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===S.base}"><i style="background:linear-gradient(${b.b} 0 70%,${b.f} 70%)"></i>${b.n}</button>`).join('');
  $('ckKey').innerHTML=KEY.map(k=>`<button data-k="${k.id}" aria-pressed="${k.id===S.key}"><i style="background:${k.k};color:${k.t};font:800 18px/26px Fredoka,sans-serif">Aa</i>${k.n}</button>`).join('');
  const n=S.tok.length,b=BASE.find(x=>x.id===S.base),k=KEY.find(x=>x.id===S.key);$('ckJml').textContent=n||'-';
- $('ckTxt').textContent=`PRODUK: CLICKER NAMA (YUMALAB)\nISI (${n} slot): ${S.tok.map(nameOf).join(' · ')||'-'}\nBASE: ${b.n} (badan ${b.bn}, kaki & pengait ${b.fn})\nKEYCAP: ${k.n}, huruf ${k.tn}`}
+ $('ckKomp').innerHTML=`<b>Komposisi warna</b><br>Body: ${fnm(b.b)}<br>Kaki &amp; pengait: ${fnm(b.f)}<br>Keycap: ${fnm(k.k)}<br>Huruf: ${fnm(k.t)}`;
+ $('ckTxt').textContent=`PRODUK: CLICKER NAMA (YUMALAB)\nISI (${n} slot): ${S.tok.map(nameOf).join(' · ')||'-'}\nBASE: ${b.n} (body ${fnm(b.b)}, kaki & pengait ${fnm(b.f)})\nKEYCAP: ${fnm(k.k)}, huruf ${fnm(k.t)}`}
 function update(keepFocus){renderTok();renderCtl();draw();try{localStorage.setItem('yl_ck',JSON.stringify(S))}catch(e){}if(keepFocus)$('ckIn').focus()}
 $('ckEmo').innerHTML=EMO.map(e=>`<button data-e="${e[0]}" aria-label="${e[1]}">${svg[e[0]]}</button>`).join('');
 $('ckHij').innerHTML=HIJ.map((h,i)=>`<button data-h="${h}" aria-label="${HN[i]}">${h}</button>`).join('');
 $('ckEmo').onclick=e=>{const b=e.target.closest('button');if(b)add(b.dataset.e)};
 $('ckHij').onclick=e=>{const b=e.target.closest('button');if(b)add(b.dataset.h)};
+$('ckPack').onclick=e=>{const b=e.target.closest('button');if(b){const [x,y]=b.dataset.p.split('|');S.base=x;S.key=y;update()}};
 $('ckBase').onclick=e=>{const b=e.target.closest('button');if(b){S.base=b.dataset.b;update()}};
 $('ckKey').onclick=e=>{const b=e.target.closest('button');if(b){S.key=b.dataset.k;update()}};
 $('ckNav').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;renderCtl()}};
