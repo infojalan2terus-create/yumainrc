@@ -213,6 +213,15 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 dialog{border:0;border-radius:18px;padding:14px;max-width:min(94vw,520px);background:var(--card);color:var(--ink)}
 dialog img{width:100%;border-radius:10px;display:block}
 dialog::backdrop{background:#000a}
+#ord{width:min(94vw,440px)}
+#ord .oh{display:flex;align-items:center;margin-bottom:8px}#ord .oh b{flex:1;font:800 20px "Baloo 2",sans-serif}
+#ord .x{border:0;background:var(--line);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--ink)}
+#ord img{background:var(--mat)}
+.ocode{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:10px 0;padding:10px 12px;border:2px dashed #ee4d2d;border-radius:14px;background:color-mix(in srgb,#ee4d2d 8%,transparent)}
+.ocode span{font-size:12px;font-weight:800;color:var(--mute)}.ocode b{grid-row:2;font:800 28px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#ee4d2d}
+.ocode .btn{grid-row:1/3;grid-column:2;flex:none;background:#ee4d2d}
+.ost{margin:0 0 12px;padding-left:22px;display:grid;gap:6px;font-size:14px}.ost small{color:var(--mute)}
+.vv{background:#ee4d2d;color:#fff;border-radius:6px;padding:1px 7px;white-space:nowrap}
 </style>
 <div id="app">
   <header><a class="mini" href="#" aria-label="Kembali ke toko" style="color:var(--ink);text-decoration:none;display:inline-flex;align-items:center">←</a><h1>Bag charm nama</h1><button class="mini" id="rndAll">Acak</button></header>
@@ -245,18 +254,30 @@ dialog::backdrop{background:#000a}
       <div class="var"><span>Pilih varian Shopee<b id="vWarna"></b></span><span>Jumlah huruf<b id="vJml"></b></span></div>
       <pre id="txt"></pre>
       <div class="row">
-        <a class="btn" id="shopee" style="background:#ee4d2d" href="https://shopee.co.id/product/285781950/52273384802" target="_blank" rel="noopener">Salin teks &amp; pesan di Shopee</a>
+        <button class="btn" id="order" style="background:#ee4d2d">Pesan di Shopee</button>
       </div>
       <div class="row" style="margin-top:6px">
         <button class="btn ghost" id="copy">Salin teks</button>
         <button class="btn ghost" id="save">Gambar</button>
       </div>
-      <div class="lab">Teks pesanan otomatis tersalin. Di Shopee pilih varian di atas, lalu tempel teks di catatan pesanan. Pre-order, maks. 5 hari.</div>
+      <div class="lab">Kamu akan dapat kode desain pendek. Cukup tulis kodenya di catatan pesanan Shopee. Pre-order, maks. 5 hari.</div>
     </div>
   </div>
   <div id="pal"><div class="t">Mewarnai: <em id="palFor"></em><span id="palNote"></span></div><div id="sw"></div></div>
 </div>
 <div id="toast"></div>
+<dialog id="ord" aria-labelledby="ordH">
+  <div class="oh"><b id="ordH">Desainmu siap dipesan</b><button class="x" id="ordX" aria-label="Tutup">✕</button></div>
+  <img id="ordImg" alt="Desain bag charm">
+  <div class="ocode"><span>Kode desain</span><b id="ordCode">…</b><button class="btn" id="ordCopy" disabled>Salin kode</button></div>
+  <ol class="ost">
+    <li>Di Shopee pilih varian <b class="vv" id="ordVar"></b></li>
+    <li>Checkout seperti biasa</li>
+    <li>Tempel kode di <b>Pesan untuk penjual</b><br><small>Lupa? Kirim kode atau gambar ini lewat chat Shopee.</small></li>
+  </ol>
+  <div class="row"><a class="btn" id="ordGo" style="background:#ee4d2d" href="https://shopee.co.id/product/285781950/52273384802" target="_blank" rel="noopener">Buka Shopee →</a><a class="btn ghost" id="ordSave" download="desain-yumalab.png" href="#">Simpan gambar</a></div>
+  <p class="lab" id="ordMsg" style="text-align:center"></p>
+</dialog>
 <dialog id="dlg"><img id="dimg" alt="Gambar bag charm"><p class="lab">Tekan lama gambar untuk menyimpan, lalu bagikan ke teman atau story.</p><div class="row"><button class="btn ghost" id="dl" hidden>Unduh</button><button class="btn" id="dclose">Tutup</button></div></dialog>
 
 <script>
@@ -445,7 +466,7 @@ function renderControls(){
 }
 function renderOrder(){
   const L=letters(),n=L.length,nm=id=>P(id).n;
-  $('vWarna').textContent=S.mode==='two'?'Two color':S.mode==='mix'?'Mix':(SHOPEE[S.one]||'Mix');
+  $('vWarna').textContent=S.mode==='two'?'Two color':S.mode==='mix'?'Mix':'Satu warna';
   $('vJml').textContent=n<=3?'1-3':n<=6?'4-6':'7-10';
   let t=`NAMA: ${L.join('')||'-'}\nPILIHAN: ${S.mode==='one'?'SATU WARNA':S.mode==='two'?'TWO TONE':'MIX'}\n`;
   if(S.mode==='one')t+=`WARNA HURUF: ${nm(S.one)}\n`;else L.forEach((ch,i)=>t+=`${ch} : ${nm(topColor(i))}\n`);
@@ -454,8 +475,34 @@ function renderOrder(){
   t+=`MANIK: ${S.beads.map(nm).join(', ')}\nTALI: ${nm(S.tali)}\nRING: ${nm(S.ring)}`;
   $('txt').textContent=t;
 }
-$('shopee').addEventListener('click',()=>{try{navigator.clipboard.writeText($('txt').textContent).then(()=>toast('Teks tersalin, tempel di catatan Shopee')).catch(()=>{})}catch(e){}
-  try{window.yumaTrack&&window.yumaTrack('shop','52273384802')}catch(e){}});
+const API='https://yumalab-stats.infojalan2terus.workers.dev';
+let ordCode='',ordKey='';
+function shotURL(type,q){return cv.toDataURL(type,q)}
+function codeImage(code){const W=cv.width,H=cv.height,pad=Math.round(W*.03),fh=Math.round(W*.085);
+  const c=document.createElement('canvas');c.width=W;c.height=H+fh+pad;const g=c.getContext('2d');
+  g.fillStyle='#1d1f22';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);
+  g.fillStyle='#ee4d2d';g.font=`800 ${Math.round(fh*.55)}px ui-monospace,Menlo,monospace`;g.textBaseline='middle';
+  g.fillText('Kode: YL-'+code,pad,H+fh/2);g.fillStyle='#d8cfd5';g.font=`700 ${Math.round(fh*.32)}px Nunito,sans-serif`;g.textAlign='right';
+  g.fillText($('vWarna').textContent+' · '+$('vJml').textContent+' huruf · yumalab.id',W-pad,H+fh/2);return c.toDataURL('image/png')}
+async function makeCode(){
+  const varian=$('vWarna').textContent+', '+$('vJml').textContent;const txt=$('txt').textContent;const key=varian+'|'+txt;
+  if(ordCode&&ordKey===key)return ordCode;
+  try{const m=JSON.parse(localStorage.getItem('yl_codes')||'{}');if(m[key]){ordCode=m[key];ordKey=key;return ordCode}}catch(e){}
+  const body={name:letters().join(''),varian,txt,spec:S,img:shotURL('image/webp',.86),v:window.yumaVID||''};
+  const r=await fetch(API+'/d',{method:'POST',body:JSON.stringify(body)});const d=await r.json();if(!d.code)throw new Error(d.error||'gagal');
+  ordCode=d.code;ordKey=key;try{const m=JSON.parse(localStorage.getItem('yl_codes')||'{}');m[key]=d.code;localStorage.setItem('yl_codes',JSON.stringify(m))}catch(e){}
+  try{window.yumaTrack&&window.yumaTrack('design',d.code)}catch(e){}return d.code}
+$('order').addEventListener('click',async()=>{
+  if(!letters().length){toast('Tulis nama dulu');return}
+  draw();$('ordImg').src=shotURL('image/png');$('ordVar').textContent=$('vWarna').textContent+' · '+$('vJml').textContent;
+  $('ordCode').textContent='…';$('ordCopy').disabled=true;$('ordMsg').textContent='Menyiapkan kode desain…';$('ordSave').href=$('ordImg').src;$('ord').showModal();
+  try{const c=await makeCode();$('ordCode').textContent='YL-'+c;$('ordCopy').disabled=false;$('ordMsg').textContent='Kode sudah tersalin otomatis.';
+    const img=codeImage(c);$('ordImg').src=img;$('ordSave').href=img;$('ordSave').download='desain-yumalab-YL-'+c+'.png';
+    try{await navigator.clipboard.writeText('YL-'+c)}catch(e){$('ordMsg').textContent='Tekan "Salin kode", lalu buka Shopee.'}}
+  catch(e){$('ordCode').textContent='–';$('ordMsg').textContent='Kode belum bisa dibuat (cek internet). Pakai "Salin teks" lalu tempel di catatan Shopee.'}});
+$('ordCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ordCode').textContent);$('ordMsg').textContent='Kode tersalin ✓'}catch(e){$('ordMsg').textContent='Tahan kode di atas untuk menyalin.'}});
+$('ordX').addEventListener('click',()=>$('ord').close());
+$('ordGo').addEventListener('click',()=>{try{window.yumaTrack&&window.yumaTrack('shop','52273384802')}catch(e){}});
 function update(){renderControls();draw();try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
 
 $('heroName').addEventListener('input',e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10);if(e.target.value!==v)e.target.value=v;S.name=v;S.mix={};$('name').value=v;update()});
@@ -539,7 +586,7 @@ const SRC=(()=>{try{const q=new URLSearchParams(location.search);const u=q.get('
   const r=document.referrer?new URL(document.referrer).hostname.replace(/^www\.|^l\.|^lm\./,''):'';if(!r||r===location.hostname)return 'langsung';
   if(/instagram/.test(r))return 'instagram';if(/facebook|fb\./.test(r))return 'facebook';if(/tiktok/.test(r))return 'tiktok';if(/threads/.test(r))return 'threads';if(/google/.test(r))return 'google';if(/youtube/.test(r))return 'youtube';if(/whatsapp|wa\.me/.test(r))return 'whatsapp';return r}catch(e){return ''}})();
 function track(e,p=''){try{const b=JSON.stringify({e,p:String(p),v:VID,s:SRC});if(!(navigator.sendBeacon&&navigator.sendBeacon(STATS,new Blob([b],{type:'text/plain'}))))fetch(STATS,{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(()=>{})}catch(x){}}
-window.yumaTrack=track;
+window.yumaTrack=track;window.yumaVID=VID;
 // ===== data =====
 let P=[],cat='all',sel={};
 function catOf(n){n=n.toLowerCase();
