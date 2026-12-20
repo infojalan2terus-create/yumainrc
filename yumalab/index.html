@@ -6,7 +6,7 @@
 <title>Yumalab · gantungan nama custom & produk 3D print</title>
 <meta name="claude:search" content="Toko Yumalab: etalase semua produk 3D print (bag charm, clicker, dekor rumah, produk Islami, RC) dengan harga Shopee dan harga beli langsung, plus generator warna untuk gantungan kunci bag charm custom nama dari huruf 3D print, tali paracord, manik, dan beads berkode B1 sampai B26. Pembeli mengetik nama, memilih warna huruf, beads, manik, dan tali dalam satu layar HP, lalu melihat simulasi produk di atas alas potong gelap. Hasilnya berupa teks pesanan siap salin dan tombol ke halaman produk di Shopee. Mirip konfigurator produk atau color picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Fredoka:wght@700&family=Cairo:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8fb,#171419);--card:light-dark(#ffffff,#221e25);--ink:light-dark(#241a22,#f6eef3);--mute:light-dark(#6f6170,#b9aab6);--line:light-dark(#efdfe8,#3a3240);--acc:#e8457a;--acc2:light-dark(#ffe1ec,#4a2233);--mat:#1d1f22}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -198,6 +198,7 @@ footer{max-width:1100px;margin:auto;padding:24px 16px 34px;color:var(--mute);fon
       <h2>Gantungan nama, desain sendiri sebelum dibeli.</h2>
       <p>Ketik nama, lihat langsung jadinya. Atur warna huruf, beads, tali, dan ring sesukamu.</p>
       <div class="try"><input id="heroName" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Ketik nama"><a class="btn" href="#bag-charm">Desain punyamu</a></div>
+      <p style="margin:8px 0 0;font-weight:800">Atau <a href="#clicker" style="color:var(--acc);text-decoration:underline">desain clicker nama 3D</a>: pilih warna base & keycap, putar lihat dari semua sisi.</p>
       <div class="perks"><span>Huruf 3D print</span><span>26 pilihan beads</span><span>Dibuat di Bandung</span></div>
     </div>
     <canvas id="heroCv" width="600" height="250" aria-label="Contoh bag charm"></canvas>
@@ -293,6 +294,7 @@ dialog::backdrop{background:#000a}
 </style>
 <div id="app">
   <header><a class="mini" href="#" aria-label="Kembali ke toko" style="color:var(--ink);text-decoration:none;display:inline-flex;align-items:center">←</a><h1>Bag charm nama</h1><button class="mini" id="rndAll">Acak</button></header>
+  <div class="ptab"><a href="#bag-charm" aria-current="page">Bag charm</a><a href="#clicker">Clicker</a></div>
   <div id="stage"><canvas id="cv" width="600" height="300" aria-label="Simulasi bag charm"></canvas></div>
   <p class="note">Ketuk gambar untuk mewarnai · warna di layar bisa sedikit beda</p>
   <nav role="tablist">
@@ -732,7 +734,7 @@ function renderDetail(id){
   ${p.tiers.map((t,i)=>t[1].length===1?'':`<div class="vt">${esc(t[0]||'Pilihan')}</div><div class="opts">${t[1].map((op,j)=>{const im=(t[2]||[])[j];return `<button data-t="${i}" data-o="${j}" class="${im?'':'noimg'}" aria-pressed="${sel[i]===j}">${im?`<img src="${img(im,1)}" alt="">`:''}${esc(op)}</button>`}).join('')}</div>`).join('')}
   <div class="acts">
    <a class="btn shopee" href="${shopUrl(p.id)}" target="_blank" rel="noopener" data-shop="${p.id}">Beli di Shopee · ${rp(e)}</a>
-   ${p.gen?'<a class="btn ghost" href="#bag-charm">Coba desain warnanya dulu</a>':''}
+   ${p.gen?'<a class="btn ghost" href="#bag-charm">Coba desain warnanya dulu</a>':''}${p.c==='clk'?'<a class="btn ghost" href="#clicker">Coba desain clicker 3D</a>':''}
    ${p.custom?`<p class="hint3">Tulis nama yang mau dicetak di catatan pesanan Shopee.</p>`:''}
   </div>
   <div class="vt">Deskripsi singkat</div><div class="desc">${esc(p.d)}… <a href="${shopUrl(p.id)}" target="_blank" rel="noopener" data-shop="${p.id}" style="color:var(--acc);font-weight:800">Baca lengkap di Shopee</a></div>
@@ -857,5 +859,189 @@ fetch(API+'/stats?days=30').then(r=>r.json()).then(d=>{const n=(d.tot.find(x=>x.
 try{const pal=(window.yumaGen&&window.yumaGen.pal)||[];$('fil').innerHTML=pal.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.n)}</span>`).join('')}catch(e){}
 }
 </script>
+<style>
+body.ck{overflow:hidden}body.ck #store,body:not(.ck) #ckapp{display:none}
+#ckapp{height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column}
+.ptab{display:flex;gap:6px;padding:0 12px 6px;flex:none}
+.ptab a{flex:1;text-align:center;min-height:34px;line-height:30px;border-radius:999px;border:2px solid var(--line);font-weight:800;font-size:13px;color:var(--ink);text-decoration:none;background:var(--card)}
+.ptab a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#ckStage{flex:none;position:relative;background:var(--mat);margin:0 10px;border-radius:16px;height:min(36vh,280px);overflow:hidden;touch-action:none}
+#ckStage canvas{display:block;width:100%;height:100%}
+#ckPanel{flex:1;overflow-y:auto;padding:10px 12px;border-top:1px solid var(--line)}
+.ckp{display:none}.ckp.on{display:block}
+#ckTok{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:4px;border:2px solid var(--line);border-radius:12px;background:var(--card);align-items:center}
+#ckTok button{min-width:38px;height:38px;border-radius:10px;border:0;background:var(--acc2);font:800 18px "Fredoka","Cairo",sans-serif;cursor:pointer;color:var(--ink)}
+#ckTok input{flex:1;min-width:90px;border:0;background:none;font:800 18px Nunito,sans-serif;text-transform:uppercase;outline:none;padding:4px}
+.kb{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.kb button{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);font:800 20px "Cairo","Fredoka",sans-serif;cursor:pointer;color:var(--ink);padding:0}
+.kb svg{width:24px;height:24px;vertical-align:middle}
+.pals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pals button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;font-weight:800;font-size:12px;cursor:pointer;color:var(--ink)}
+.pals button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.pals i{display:block;height:26px;border-radius:8px;margin-bottom:4px;border:1px solid #0002}
+#ckTxt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px/1.45 ui-monospace,Menlo,monospace;margin:8px 0}
+</style>
+<div id="ckapp">
+  <header><a class="mini" href="#" aria-label="Kembali ke toko" style="color:var(--ink);text-decoration:none;display:inline-flex;align-items:center">←</a><h1>Clicker nama</h1><button class="mini" id="ckRnd">Acak warna</button></header>
+  <div class="ptab"><a href="#bag-charm">Bag charm</a><a href="#clicker" aria-current="page">Clicker</a></div>
+  <div id="ckStage" aria-label="Pratinjau 3D clicker, geser untuk memutar" role="img"></div>
+  <p class="note">Geser untuk memutar · warna di layar bisa sedikit beda dari filamen</p>
+  <nav role="tablist" id="ckNav"><button role="tab" data-t="isi">Isi</button><button role="tab" data-t="base">Base</button><button role="tab" data-t="key">Keycap</button><button role="tab" data-t="pesan">Pesan</button></nav>
+  <div id="ckPanel">
+    <div class="ckp" id="ck-isi">
+      <div id="ckTok"></div>
+      <div class="lab" id="ckInfo"></div>
+      <div class="lab">Emot & simbol</div>
+      <div class="kb" id="ckEmo"></div>
+      <div class="lab">Huruf hijaiyah</div>
+      <div class="kb" id="ckHij" dir="rtl"></div>
+    </div>
+    <div class="ckp" id="ck-base"><div class="lab" style="margin-top:0">Warna base (badan + kaki & pengait)</div><div class="pals" id="ckBase"></div></div>
+    <div class="ckp" id="ck-key"><div class="lab" style="margin-top:0">Warna keycap (warna huruf menyesuaikan)</div><div class="pals" id="ckKey"></div></div>
+    <div class="ckp" id="ck-pesan">
+      <div class="var"><span>Jumlah huruf di Shopee<b id="ckJml"></b></span></div>
+      <pre id="ckTxt"></pre>
+      <div class="row"><button class="btn" id="ckOrder" style="background:#ee4d2d">Pesan di Shopee</button></div>
+      <div class="row" style="margin-top:6px"><button class="btn ghost" id="ckCopy">Salin teks</button></div>
+      <div class="lab">Kamu akan dapat kode desain pendek. Tulis kodenya di catatan pesanan Shopee. Pre-order, maks. 5 hari.</div>
+    </div>
+  </div>
+</div>
+<dialog id="ckOrd" aria-labelledby="ckOrdH" style="width:min(94vw,440px)">
+  <div class="oh" style="display:flex;align-items:center;margin-bottom:8px"><b id="ckOrdH" style="flex:1;font:800 20px 'Baloo 2',sans-serif">Desainmu siap dipesan</b><button class="x" id="ckOrdX" aria-label="Tutup" style="border:0;background:var(--line);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--ink)">✕</button></div>
+  <img id="ckOrdImg" alt="Desain clicker" style="background:var(--mat)">
+  <div class="ocode"><span>Kode desain</span><b id="ckOrdCode">…</b><button class="btn" id="ckOrdCopy" disabled>Salin kode</button></div>
+  <ol class="ost"><li>Di Shopee pilih <b class="vv" id="ckOrdVar"></b></li><li>Checkout seperti biasa</li><li>Tempel kode di <b>Pesan untuk penjual</b><br><small>Lupa? Kirim kode atau gambar ini lewat chat Shopee.</small></li></ol>
+  <div class="row"><a class="btn" id="ckOrdGo" style="background:#ee4d2d" href="https://shopee.co.id/product/285781950/57868061320" target="_blank" rel="noopener">Buka Shopee →</a><a class="btn ghost" id="ckOrdSave" download="desain-clicker-yumalab.png" href="#">Simpan gambar</a></div>
+  <p class="lab" id="ckOrdMsg" style="text-align:center"></p>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const BASE=[{id:'ML',n:'Matcha Latte',b:'#EFE6D2',bn:'Bonewhite',f:'#8A9A5B',fn:'Moss Green'},{id:'MO',n:'Mocha Oak',b:'#EFE6D2',bn:'Bonewhite',f:'#6B4A34',fn:'Coklat'},{id:'RS',n:'Rose Sweet',b:'#EFE6D2',bn:'Bonewhite',f:'#F4C6CF',fn:'Soft Pink'},{id:'LM',n:'Lavender Mist',b:'#F7F7F5',bn:'White',f:'#C2B2E6',fn:'Lavender'},{id:'BM',n:'Banana Milk',b:'#EFE6D2',bn:'Bonewhite',f:'#F3DE95',fn:'Pastel Banana'},{id:'MN',n:'Monokrom',b:'#F7F7F5',bn:'White',f:'#2A2A2A',fn:'Black'}];
+const KEY=[{id:'MINT',n:'Mint',k:'#A9DCC5',t:'#6F7F45',tn:'Moss Green'},{id:'OAK',n:'Oak',k:'#C49A6C',t:'#5B3E2B',tn:'Coklat'},{id:'PINK',n:'Pink',k:'#F0809E',t:'#FFFFFF',tn:'White'},{id:'MAUVE',n:'Mauve',k:'#A77BA8',t:'#FFFFFF',tn:'White'},{id:'BANANA',n:'Pastel Banana',k:'#F3DE95',t:'#6B4A34',tn:'Coklat'},{id:'WHITE',n:'White',k:'#F7F7F5',t:'#2A2A2A',tn:'Black'}];
+const EMO=[['bintang','Bintang'],['bulan','Bulan'],['kupu-kupu','Kupu-kupu'],['ikan','Ikan'],['smile','Smile'],['at','@']];
+const HIJ='ابتثجحخدذرزسشصضطظعغفقكلمنوهي'.split('');
+const HN=['alif','ba','ta','tsa','jim','ha','kho','dal','dzal','ro','zai','sin','syin','shod','dhod','tho','zho','ain','ghoin','fa','qof','kaf','lam','mim','nun','wau','ha','ya'];
+const SIDES={"A":[1],"B":[1,3],"C":[3,0],"D":[1,3],"E":[2,3],"F":[2,3],"G":[3,0],"H":[2,0],"I":[3,1],"J":[1],"K":[0],"L":[3],"M":[0],"N":[2],"O":[2],"P":[2],"Q":[2],"R":[2,0],"S":[2],"T":[3,1],"U":[3],"V":[2],"W":[2,3],"X":[3],"Y":[0],"Z":[1,3],"bintang":[1,3],"bulan":[2,0],"kupu-kupu":[3],"ikan":[2,0],"smile":[2,3],"at":[0,2],"ا":[0],"ب":[0],"ت":[1,3],"ث":[1,3],"ج":[3,1],"ح":[2],"خ":[3],"د":[0],"ذ":[3],"ر":[2,0],"ز":[3],"س":[1,3],"ش":[2],"ص":[3],"ض":[3],"ط":[1],"ظ":[2],"ع":[3],"غ":[1],"ف":[1],"ق":[1,2],"ك":[3],"ل":[3],"م":[0],"ن":[3,1],"و":[0,2],"ه":[2],"ي":[3]};
+const MAX=8;
+let S={tok:['S','A','R','A','H'],base:'ML',key:'MINT',tab:'isi'};
+try{const s=JSON.parse(localStorage.getItem('yl_ck')||'null');if(s&&Array.isArray(s.tok))S={...S,...s}}catch(e){}
+const nameOf=t=>{const e=EMO.find(x=>x[0]===t);if(e)return e[1];const i=HIJ.indexOf(t);if(i>=0)return t+' ('+HN[i]+')';return t};
+// ---------- 3D ----------
+const P=20.5,A=0.9,HW=11.2,XE=-11.2,RE=6.5,HB=15.5,RX=-17.2,RR=5,RH=2.5,HK=4,SPLIT=4,WELL=19.2,KB=17.6,KZ=14.3,KH=7;
+let R,SC,C,O,G,ready=false;
+function init(){
+ if(ready||!window.THREE)return;ready=true;
+ const st=$('ckStage');R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.localClippingEnabled=true;R.setPixelRatio(Math.min(2,devicePixelRatio));
+ st.appendChild(R.domElement);SC=new THREE.Scene();C=new THREE.PerspectiveCamera(30,1,1,3000);C.up.set(0,0,1);
+ O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.enablePan=false;O.autoRotate=false;
+ SC.add(new THREE.HemisphereLight(0xffffff,0x8a8a8a,0.78));[[-40,-60,160,0.5],[-60,-90,60,0.22],[70,80,60,0.22]].forEach(a=>{const l=new THREE.DirectionalLight(0xffffff,a[3]);l.position.set(a[0],a[1],a[2]);SC.add(l)});
+ G=new THREE.Group();SC.add(G);
+ new ResizeObserver(size).observe(st);size();(function a(){requestAnimationFrame(a);if(document.body.classList.contains('ck')){O.update();R.render(SC,C)}})();
+}
+function size(){const st=$('ckStage');const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();view()}
+function view(){const n=Math.max(1,S.tok.length);const x0=RX-RR,x1=(n-1)*P-XE,cx=(x0+x1)/2,span=x1-x0+16;const d=Math.max(span/(2*Math.tan(15*Math.PI/180)*C.aspect),70/(2*Math.tan(15*Math.PI/180)))*1.02;O.target.set(cx,0,7);C.position.set(cx-span*0.12,-d*0.8,d*0.6);O.update()}
+const edgeY=(x,n)=>{if(x<0||x>(n-1)*P)return HW;const s=Math.sin(Math.PI*x/P);return HW-A*s*s};
+function rr(p,cx,cy,w,h,r){const x=cx-w/2,y=cy-h/2;p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.quadraticCurveTo(x+w,y,x+w,y+r);p.lineTo(x+w,y+h-r);p.quadraticCurveTo(x+w,y+h,x+w-r,y+h);p.lineTo(x+r,y+h);p.quadraticCurveTo(x,y+h,x,y+h-r);p.lineTo(x,y+r);p.quadraticCurveTo(x,y,x+r,y)}
+function bodyShape(n){const s=new THREE.Shape(),xr=(n-1)*P-XE,r=RE;s.moveTo(XE+r,-HW);for(let x=XE+r;x<=xr-r;x+=0.5)s.lineTo(x,-edgeY(x,n));
+ s.quadraticCurveTo(xr,-HW,xr,-HW+r);s.lineTo(xr,HW-r);s.quadraticCurveTo(xr,HW,xr-r,HW);for(let x=xr-r;x>=XE+r;x-=0.5)s.lineTo(x,edgeY(x,n));
+ s.quadraticCurveTo(XE,HW,XE,HW-r);s.lineTo(XE,-HW+r);s.quadraticCurveTo(XE,-HW,XE+r,-HW);
+ for(let i=0;i<n;i++){const p=new THREE.Path();rr(p,i*P,0,WELL,WELL,4.6);s.holes.push(p)}return s}
+const a1=1.2,P1=[RX+RR*Math.cos(a1),RR*Math.sin(a1)];
+const TH=(()=>{const pts=[];new THREE.CubicBezierCurve(new THREE.Vector2(XE+3,6),new THREE.Vector2(XE-1,6),new THREE.Vector2(XE-3,5.3),new THREE.Vector2(P1[0],P1[1])).getPoints(50).forEach(p=>pts.push([p.x,p.y]));for(let i=1;i<=50;i++){const t=a1+(Math.PI-a1)*i/50;pts.push([RX+RR*Math.cos(t),RR*Math.sin(t)])}return pts});
+let THc=null;
+function yTop(x){const T=THc;for(let i=0;i<T.length-1;i++){const p=T[i],q=T[i+1];if((x<=p[0]&&x>=q[0])||(x>=p[0]&&x<=q[0])){const t=(x-p[0])/((q[0]-p[0])||1e-9);return p[1]+(q[1]-p[1])*t}}return 0}
+function Hh(x){const x0=RX-RR,x1=XE-1.5;if(x>=x1)return HK;const u=Math.max(0,(x-x0)/(x1-x0));return 2.4+(HK-2.4)*(u<0.85?u/0.85*0.92:0.92+0.08*Math.sin((u-0.85)/0.15*Math.PI/2))}
+function hookGeo(){if(!THc)THc=TH();const pos=[],tri=(a,b,c)=>pos.push(...a,...b,...c),quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)};
+ const xs=[];for(let x=RX-RR;x<XE+3;x+=0.2)xs.push(x);xs.push(XE+3);const hh=x=>Math.abs(x-RX)<RH?Math.sqrt(RH*RH-(x-RX)**2):0;
+ for(let i=0;i<xs.length-1;i++){const x0=xs[i],x1=xs[i+1],t0=yTop(x0),t1=yTop(x1),z0=Hh(x0),z1=Hh(x1),h0=hh(x0),h1=hh(x1);
+  if(!h0&&!h1){quad([x0,-t0,z0],[x1,-t1,z1],[x1,t1,z1],[x0,t0,z0]);quad([x0,t0,0],[x1,t1,0],[x1,-t1,0],[x0,-t0,0])}
+  else{quad([x0,h0,z0],[x1,h1,z1],[x1,t1,z1],[x0,t0,z0]);quad([x0,-t0,z0],[x1,-t1,z1],[x1,-h1,z1],[x0,-h0,z0]);quad([x0,t0,0],[x1,t1,0],[x1,h1,0],[x0,h0,0]);quad([x0,-h0,0],[x1,-h1,0],[x1,-t1,0],[x0,-t0,0])}}
+ const full=THc.concat(THc.slice().reverse().map(p=>[p[0],-p[1]]));for(let i=0;i<full.length-1;i++){const p=full[i],q=full[i+1];quad([p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],Hh(q[0])],[p[0],p[1],Hh(p[0])])}
+ for(let i=0;i<64;i++){const a=i/64*Math.PI*2,b=(i+1)/64*Math.PI*2,p=[RX+RH*Math.cos(a),RH*Math.sin(a)],q=[RX+RH*Math.cos(b),RH*Math.sin(b)];quad([p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],Hh(q[0])],[p[0],p[1],Hh(p[0])])}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g}
+function sqPt(u,a,r){const L=4*(2*(a-r))+2*Math.PI*r;let d=u*L;const seg=2*(a-r);const cs=[[a,-a+r,0,1,a-r,a-r,0],[a-r,a,-1,0,-a+r,a-r,Math.PI/2],[-a,a-r,0,-1,-a+r,-a+r,Math.PI],[-a+r,-a,1,0,a-r,-a+r,1.5*Math.PI]];
+ for(const c of cs){if(d<=seg)return[c[0]+c[2]*d,c[1]+c[3]*d];d-=seg;const q=Math.PI/2*r;if(d<=q){const t=c[6]+d/r;return[c[4]+r*Math.cos(t),c[5]+r*Math.sin(t)]}d-=q}return[a,-a+r]}
+const KG={};
+function keycapGeo(side){const key=side.join(',');if(KG[key])return KG[key];const sides=side.map(s=>(s+1)%4);
+ const N=80,lv=[],D=1.0;[[0,KB,0],[3.2,16.2,0],[6.3,14.9,0.22],[6.75,14.4,0.6],[7.0,13.9,1]].forEach(q=>lv.push({z:q[0],a:q[1]/2,sc:q[2],cap:0}));
+ for(let k=1;k<=8;k++){const f=1-k/8.5;lv.push({z:KH,a:13.9/2*f,sc:1,cap:1,f})}
+ const pos=[],idx=[];lv.forEach(l=>{for(let i=0;i<N;i++){const a=Math.max(l.a,0.2),p=sqPt(i/N,a,Math.min(2.4,a*0.9));let z=l.z;const ax=Math.abs(p[0]),ay=Math.abs(p[1]);let sd,t;
+  if(ax>=ay){sd=p[0]>0?0:2;t=p[1]/a}else{sd=p[1]>0?1:3;t=p[0]/a}
+  if(sides.includes(sd)){const ff=Math.max(0,1-(t/0.72)**2)**2;let g=l.sc;if(l.cap){const u=Math.min(1,Math.max(0,(l.f-0.5)/0.5));g=u*u*(3-2*u)}z-=D*ff*g}pos.push(p[0],p[1],z)}});
+ pos.push(0,0,KH);const ci=pos.length/3-1;for(let j=0;j<lv.length-1;j++)for(let i=0;i<N;i++){const a=j*N+i,b=j*N+(i+1)%N,c=(j+1)*N+i,d=(j+1)*N+(i+1)%N;idx.push(a,b,d,a,d,c)}
+ const last=(lv.length-1)*N;for(let i=0;i<N;i++)idx.push(last+i,last+(i+1)%N,ci);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return KG[key]=g}
+function drawSym(g,t,col){g.fillStyle=col;g.strokeStyle=col;g.lineCap='round';g.lineJoin='round';const c=128;
+ if(t==='bintang'){g.beginPath();for(let i=0;i<10;i++){const r=i%2?42:92,a=-Math.PI/2+i*Math.PI/5;g.lineTo(c+r*Math.cos(a),c+6+r*Math.sin(a))}g.closePath();g.lineWidth=14;g.stroke();g.fill()}
+ else if(t==='bulan'){g.beginPath();g.arc(c,c,88,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(c+42,c-26,74,0,7);g.fill();g.globalCompositeOperation='source-over'}
+ else if(t==='smile'){g.lineWidth=20;g.beginPath();g.arc(c,c,84,0,7);g.stroke();g.beginPath();g.ellipse(c-30,c-24,12,16,0,0,7);g.ellipse(c+30,c-24,12,16,0,0,7);g.fill();g.beginPath();g.arc(c,c+4,46,0.35*Math.PI,0.65*Math.PI);g.stroke()}
+ else if(t==='kupu-kupu'){[[-1],[1]].forEach(([s])=>{g.beginPath();g.ellipse(c+s*44,c-30,40,48,s*0.35,0,7);g.fill();g.beginPath();g.ellipse(c+s*36,c+44,30,34,-s*0.35,0,7);g.fill()});g.globalCompositeOperation='destination-out';g.fillRect(c-14,c-90,28,190);g.globalCompositeOperation='source-over';g.beginPath();g.ellipse(c,c+4,9,62,0,0,7);g.fill();g.lineWidth=7;g.beginPath();g.moveTo(c-3,c-54);g.quadraticCurveTo(c-12,c-84,c-30,c-96);g.moveTo(c+3,c-54);g.quadraticCurveTo(c+12,c-84,c+30,c-96);g.stroke()}
+ else if(t==='ikan'){g.beginPath();g.ellipse(c-12,c,70,48,0,0,7);g.fill();g.beginPath();g.moveTo(c+40,c);g.lineTo(c+100,c-44);g.lineTo(c+90,c);g.lineTo(c+100,c+44);g.closePath();g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(c-46,c-10,11,0,7);g.fill();g.globalCompositeOperation='source-over'}
+ else{const ar=HIJ.includes(t);g.textAlign='center';g.textBaseline='middle';g.font=ar?'800 170px Cairo, sans-serif':'700 190px Fredoka, Nunito, sans-serif';g.fillText(t==='at'?'@':t,c,ar?c+8:c+12)}}
+function tex(t,col){const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+ if(col.toLowerCase()>'#f0'){g.save();g.translate(3,3);drawSym(g,t,'rgba(0,0,0,.22)');g.restore()}drawSym(g,t,col);const tx=new THREE.CanvasTexture(cv);tx.anisotropy=4;return tx}
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.82},o||{}));
+function draw(){init();if(!ready)return;
+ SC.remove(G);G=new THREE.Group();SC.add(G);const n=Math.max(1,S.tok.length),b=BASE.find(x=>x.id===S.base),k=KEY.find(x=>x.id===S.key);
+ const up=[new THREE.Plane(new THREE.Vector3(0,0,1),-SPLIT)],dn=[new THREE.Plane(new THREE.Vector3(0,0,-1),SPLIT)];
+ const bm=M(b.b,{clippingPlanes:up,side:THREE.DoubleSide}),fm=M(b.f,{clippingPlanes:dn,side:THREE.DoubleSide});
+ const geo=new THREE.ExtrudeGeometry(bodyShape(n),{depth:HB,bevelEnabled:true,bevelSize:0.4,bevelThickness:0.4,bevelSegments:2,curveSegments:12});
+ const ps=geo.attributes.position;for(let i=0;i<ps.count;i++)if(ps.getZ(i)<0)ps.setZ(i,0);geo.computeVertexNormals();
+ const hg=hookGeo();[geo,hg].forEach(g=>{G.add(new THREE.Mesh(g,bm));G.add(new THREE.Mesh(g,fm))});
+ const fl=M(b.f),km=M(k.k,{roughness:0.55}),sw=M('#2a2a2a');
+ for(let i=0;i<n;i++){const x=i*P,t=S.tok[i]||'';const f=new THREE.Mesh(new THREE.BoxGeometry(WELL,WELL,2),fl);f.position.set(x,0,1);G.add(f);
+  const s=new THREE.Mesh(new THREE.BoxGeometry(15,15,10),sw);s.position.set(x,0,8);G.add(s);if(!t)continue;
+  const kc=new THREE.Mesh(keycapGeo(SIDES[t]||[1]),km);kc.position.set(x,0,KZ);G.add(kc);
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(11,11),new THREE.MeshBasicMaterial({map:tex(t,k.t),transparent:true,depthWrite:false}));pl.position.set(x,0,KZ+KH+0.06);G.add(pl)}
+ view()}
+// ---------- UI ----------
+const svg={bintang:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>',bulan:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M15 3a9 9 0 1 0 6 15.7A8 8 0 0 1 15 3z"/></svg>','kupu-kupu':'<svg viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="7.5" cy="9" rx="4.5" ry="5"/><ellipse cx="16.5" cy="9" rx="4.5" ry="5"/><ellipse cx="8" cy="17" rx="3.5" ry="3.5"/><ellipse cx="16" cy="17" rx="3.5" ry="3.5"/></g></svg>',ikan:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 12c3-5 9-6 13-3l6-4v14l-6-4c-4 3-10 2-13-3z"/></svg>',smile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c2 2.5 6 2.5 8 0"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg>',at:'<b style="font:800 20px Fredoka,sans-serif">@</b>'};
+const tokLabel=t=>svg[t]||t;
+function add(t){if(S.tok.length>=MAX){toast('Maksimal '+MAX+' huruf');return}S.tok.push(t);update()}
+function toast(m){const e=$('toast');if(!e)return;e.textContent=m;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1400)}
+function renderTok(){const w=$('ckTok');w.innerHTML='';S.tok.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=tokLabel(t);b.setAttribute('aria-label','Hapus '+nameOf(t));b.title='Ketuk untuk hapus';b.onclick=()=>{S.tok.splice(i,1);update()};w.appendChild(b)});
+ const inp=document.createElement('input');inp.id='ckIn';inp.placeholder=S.tok.length?'+ huruf':'Ketik nama';inp.maxLength=8;inp.autocomplete='off';inp.setAttribute('autocapitalize','characters');inp.setAttribute('aria-label','Ketik huruf A sampai Z');
+ inp.addEventListener('input',()=>{const v=inp.value.toUpperCase().replace(/[^A-Z@]/g,'');inp.value='';for(const ch of v){if(S.tok.length>=MAX){toast('Maksimal '+MAX+' huruf');break}S.tok.push(ch==='@'?'at':ch)}update(true)});
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&S.tok.length){S.tok.pop();update(true)}});w.appendChild(inp);
+ $('ckInfo').textContent=S.tok.length+' / '+MAX+' · ketuk huruf untuk menghapus'}
+function renderCtl(){
+ document.querySelectorAll('#ckNav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));document.querySelectorAll('.ckp').forEach(p=>p.classList.toggle('on',p.id==='ck-'+S.tab));
+ $('ckBase').innerHTML=BASE.map(b=>`<button data-b="${b.id}" aria-pressed="${b.id===S.base}"><i style="background:linear-gradient(${b.b} 0 70%,${b.f} 70%)"></i>${b.n}</button>`).join('');
+ $('ckKey').innerHTML=KEY.map(k=>`<button data-k="${k.id}" aria-pressed="${k.id===S.key}"><i style="background:${k.k};color:${k.t};font:800 18px/26px Fredoka,sans-serif">Aa</i>${k.n}</button>`).join('');
+ const n=S.tok.length,b=BASE.find(x=>x.id===S.base),k=KEY.find(x=>x.id===S.key);$('ckJml').textContent=n||'-';
+ $('ckTxt').textContent=`PRODUK: CLICKER NAMA (YUMALAB)\nISI (${n} slot): ${S.tok.map(nameOf).join(' · ')||'-'}\nBASE: ${b.n} (badan ${b.bn}, kaki & pengait ${b.fn})\nKEYCAP: ${k.n}, huruf ${k.tn}`}
+function update(keepFocus){renderTok();renderCtl();draw();try{localStorage.setItem('yl_ck',JSON.stringify(S))}catch(e){}if(keepFocus)$('ckIn').focus()}
+$('ckEmo').innerHTML=EMO.map(e=>`<button data-e="${e[0]}" aria-label="${e[1]}">${svg[e[0]]}</button>`).join('');
+$('ckHij').innerHTML=HIJ.map((h,i)=>`<button data-h="${h}" aria-label="${HN[i]}">${h}</button>`).join('');
+$('ckEmo').onclick=e=>{const b=e.target.closest('button');if(b)add(b.dataset.e)};
+$('ckHij').onclick=e=>{const b=e.target.closest('button');if(b)add(b.dataset.h)};
+$('ckBase').onclick=e=>{const b=e.target.closest('button');if(b){S.base=b.dataset.b;update()}};
+$('ckKey').onclick=e=>{const b=e.target.closest('button');if(b){S.key=b.dataset.k;update()}};
+$('ckNav').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;renderCtl()}};
+$('ckRnd').onclick=()=>{S.base=BASE[Math.random()*BASE.length|0].id;S.key=KEY[Math.random()*KEY.length|0].id;update()};
+$('ckCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('ckTxt').textContent);toast('Teks tersalin')}catch(e){toast('Tahan teks untuk menyalin')}};
+const API='https://yumalab-stats.infojalan2terus.workers.dev';let code='',ckey='';
+function shot(){draw();R.render(SC,C);return R.domElement.toDataURL('image/png')}
+async function makeCode(img){const txt=$('ckTxt').textContent;if(code&&ckey===txt)return code;
+ const r=await fetch(API+'/d',{method:'POST',body:JSON.stringify({name:S.tok.map(nameOf).join(''),varian:'Clicker · '+S.tok.length+' huruf',txt,spec:{produk:'clicker',tok:S.tok,base:S.base,key:S.key},img,v:window.yumaVID||''})});
+ const d=await r.json();if(!d.code)throw new Error('gagal');code=d.code;ckey=txt;try{window.yumaTrack&&window.yumaTrack('design',d.code)}catch(e){}return code}
+$('ckOrder').onclick=async()=>{if(!S.tok.length){toast('Isi nama dulu');S.tab='isi';renderCtl();return}
+ const img=shot();$('ckOrdImg').src=img;$('ckOrdSave').href=img;$('ckOrdVar').textContent='Jumlah Huruf '+S.tok.length;$('ckOrdCode').textContent='…';$('ckOrdCopy').disabled=true;$('ckOrdMsg').textContent='Menyiapkan kode desain…';$('ckOrd').showModal();
+ try{const c=await makeCode(img);$('ckOrdCode').textContent='YL-'+c;$('ckOrdCopy').disabled=false;$('ckOrdSave').download='desain-clicker-YL-'+c+'.png';$('ckOrdMsg').textContent='Kode sudah tersalin otomatis.';try{await navigator.clipboard.writeText('YL-'+c)}catch(e){$('ckOrdMsg').textContent='Tekan "Salin kode", lalu buka Shopee.'}}
+ catch(e){$('ckOrdCode').textContent='–';$('ckOrdMsg').textContent='Kode belum bisa dibuat (cek internet). Pakai "Salin teks" lalu tempel di catatan Shopee.'}};
+$('ckOrdCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('ckOrdCode').textContent);$('ckOrdMsg').textContent='Kode tersalin ✓'}catch(e){$('ckOrdMsg').textContent='Tahan kode untuk menyalin.'}};
+$('ckOrdX').onclick=()=>$('ckOrd').close();
+$('ckOrdGo').onclick=()=>{try{window.yumaTrack&&window.yumaTrack('shop','57868061320')}catch(e){}};
+function route(){const on=location.hash==='#clicker';document.body.classList.toggle('ck',on);if(on){scrollTo(0,0);update();try{window.yumaTrack&&window.yumaTrack('gen','clicker')}catch(e){}}}
+addEventListener('hashchange',route);
+(document.fonts?Promise.all([document.fonts.load('700 40px Fredoka'),document.fonts.load('800 40px Cairo')]).catch(()=>{}):Promise.resolve()).then(()=>{if(location.hash==='#clicker')draw()});
+renderTok();renderCtl();route();
+}
+</script>
+
 </body>
 </html>
