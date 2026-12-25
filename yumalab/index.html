@@ -800,7 +800,7 @@ function renderDetail(id){
   $('detail').innerHTML=`<a class="back" href="#">← Etalase</a>
   <div class="dwrap"><div><div class="gal" id="gal">${gal.map((c,i)=>`<img src="${img(c)}" alt="${esc(p.short)} foto ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div>
   <div class="dots" id="dots">${gal.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>
-  <div><div class="badges" style="display:flex;gap:6px">${p.custom?'<span class="bd c">Bisa custom</span>':'<span class="bd">Ready stock</span>'}${p.pre?`<span class="bd po">PO ${p.pre} hari</span>`:''}</div>
+  <div><div class="badges" style="display:flex;gap:6px">${p.custom?'<span class="bd c">Bisa custom</span>':p.pre?'':'<span class="bd">Ready stock</span>'}${p.pre?`<span class="bd po">PO ${p.pre} hari</span>`:''}</div>
   <h1>${esc(p.short)}</h1>
   <div class="meta big"><span class="star">★ ${SHOP_RATING}</span><span>${p.sold?soldTxt(p.sold)+' terjual':'Produk baru'}</span><a href="${shopUrl(p.id)}" target="_blank" rel="noopener" data-shop="${p.id}" data-k="ulasan">Lihat ulasan pembeli →</a></div>
   <div class="pbox2"><div class="l1"><b>${many?'<em>mulai</em>':''}${rp(e)}</b>${m.q?`<s>${rp(m.p)}</s><span class="disc">-${dc}%</span>`:''}</div>
