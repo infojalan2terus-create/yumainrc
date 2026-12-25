@@ -759,7 +759,7 @@ window.yumaTrack=track;window.yumaVID=VID;
 // ===== data =====
 let P=[],cat='all',sel={};
 function catOf(n){n=n.toLowerCase();
- if(/islami|kabah|ka.bah|zikir|dzikir|nabawi|aqsa|sedekah|sunnah|allah/.test(n))return'isl';
+ if(/toples kurma|islami|kabah|ka.bah|zikir|dzikir|nabawi|aqsa|sedekah|sunnah|allah/.test(n))return'isl';
  if(/\bkc0[12]\b|\bcr01\b|keyboard clicker|clicker satisfying|mechanical keyboard/.test(n))return'clk';
  if(/fidget clicker|clicker keychain|clicket/.test(n))return'fid';
  if(/bag charm|gantungan tas|letter beads|inisial|lip balm/.test(n))return'bag';
@@ -785,8 +785,8 @@ function card(p){
 function renderShelf(){
   const counts={};P.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);counts.all=P.length;
   $('cats').innerHTML=CATS.filter(([k])=>counts[k]).map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cat}">${l}<b>${counts[k]}</b></button>`).join('');
-  const order={bag:0,clk:1,fid:2,isl:3,dek:4,mej:5,rc:6};
-  const list=P.filter(p=>cat==='all'||p.c===cat).sort((a,b)=>cat==='all'?((order[a.c]-order[b.c])||(b.sold-a.sold)):(b.sold-a.sold));
+  const order={bag:0,clk:1,fid:2,isl:3,dek:4,mej:5,rc:6},top=p=>p.id===27447313316?0:1; // produk musim Ramadan di urutan pertama
+  const list=P.filter(p=>cat==='all'||p.c===cat).sort((a,b)=>(top(a)-top(b))||(cat==='all'?((order[a.c]-order[b.c])||(b.sold-a.sold)):(b.sold-a.sold)));
   $('grid').innerHTML=list.map(card).join('');
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;renderShelf()});
