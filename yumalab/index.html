@@ -785,7 +785,7 @@ function card(p){
 function renderShelf(){
   const counts={};P.forEach(p=>counts[p.c]=(counts[p.c]||0)+1);counts.all=P.length;
   $('cats').innerHTML=CATS.filter(([k])=>counts[k]).map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cat}">${l}<b>${counts[k]}</b></button>`).join('');
-  const order={bag:0,clk:1,fid:2,isl:3,dek:4,mej:5,rc:6},top=p=>p.id===27447313316?0:1; // produk musim Ramadan di urutan pertama
+  const order={bag:0,clk:1,fid:2,isl:3,dek:4,mej:5,rc:6},top=p=>({49123716266:0,27447313316:1})[p.id]??2; // produk musim Ramadan di urutan pertama
   const list=P.filter(p=>cat==='all'||p.c===cat).sort((a,b)=>(top(a)-top(b))||(cat==='all'?((order[a.c]-order[b.c])||(b.sold-a.sold)):(b.sold-a.sold)));
   $('grid').innerHTML=list.map(card).join('');
 }
