@@ -795,7 +795,7 @@ function voucherBox(){return VOUCHER.code?`<div class="vbox"><div><b>Voucher khu
 const PERKS=['Gratis ongkir XTRA','SPayLater','Garansi uang kembali'];
 function renderDetail(id){
   const p=P.find(x=>String(x.id)===String(id));if(!p){location.hash='';return}
-  const m=model(p),e=p.eff(m),dc=pct(m),touched=Object.keys(sel).length>0,many=!touched&&p.ms.length>1&&new Set(p.ms.map(p.eff)).size>1;
+  const touched=Object.keys(sel).length>0,m=touched?model(p):p.min,e=p.eff(m),dc=pct(m),many=!touched&&p.ms.length>1&&new Set(p.ms.map(p.eff)).size>1;
   const gal=[...p.ims];p.tiers.forEach(t=>(t[2]||[]).forEach(c=>{if(c&&!gal.includes(c))gal.push(c)}));
   $('detail').innerHTML=`<a class="back" href="#">← Etalase</a>
   <div class="dwrap"><div><div class="gal" id="gal">${gal.map((c,i)=>`<img src="${img(c)}" alt="${esc(p.short)} foto ${i+1}" ${i?'loading="lazy"':''}>`).join('')}</div>
